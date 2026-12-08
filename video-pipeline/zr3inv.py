@@ -76,6 +76,21 @@ elif K == 'G8':  # layout FULL com fim lima e outra sequencia de cards
                end_thumbs=[('num', NUM, 1.6), ('still', dict(img=S('g8_int')), 0), ('city', CITY, 2.2), ('num', ZR3, 1.6), ('still', dict(img=S('g8')), 0), ('city', CITY, 1.2)],
                end_sub='e receba a tabela de pré-lançamento', **COMMON)
 
+elif K == 'DART':  # layout PIP com fim escuro, slider antes/depois e degraus
+    body = 30.6
+    CITY = dict(kicker='DECORADO ZR3 · JOINVILLE', t1='Uma planta,', t2='dois endereços ZR3.', badge='Artus', photo=S('dartus'), pcrop=(0.12, 0.08, 0.88, 0.66),
+                pnote='FACHADA: IMAGEM ILUSTRATIVA ZR3 · MAPA ESQUEMÁTICO', tag1='Mesma planta: Artus e Dualité', tag2='ANITA GARIBALDI · GLÓRIA')
+    SLIDER = dict(a=S('dartus_a'), b=S('dartus_b'), kicker='DECORADO ZR3 · COZINHA', t1='Mesmo ângulo.', t2='Obra e decorado.', la='OBRA', lb='DECORADO')
+    STEPS = dict(kicker='ARTUS · DO PAPEL À CHAVE', t1='O caminho', t2='do investidor.', note='ENTREGA PREVISTA · FONTE: ZR3 EMPREENDIMENTOS',
+                 steps=[('Compra na planta', 0.4), ('Obra em andamento', 1.1), ('Entrega mar/2028', 1.8)])
+    words, br = phr((6.6, 'A obra hoje.'), (10.1, 'O decorado.'), (20.3, 'A mesma planta existe no Artus e no Dualité.'), step=0.34)
+    cfg = dict(src=R('dartusv2'), segs=[(0.0, body)], layout='pip', end_style='dark', pip_hide_tl=True, words=words, breaks=br, face_y=0.45,
+               title='Decorado ZR3', accent='uma planta, dois endereços', sub='',
+               items=[('01', 'Endereços'), ('02', 'Obra'), ('03', 'Decorado'), ('04', 'Entrega')], sect=[0.0, 6.27, 9.93, 25.9],
+               cards=[(2.8, 6.2, 'city', CITY), (15.6, 19.9, 'slider', SLIDER), (26.0, body, 'steps', STEPS)], hold_last=body - 0.05,
+               end_thumbs=[('city', CITY, 2.2), ('still', dict(img=S('dartus_int')), 0), ('slider', SLIDER, 2.0), ('steps', STEPS, 2.4), ('still', dict(img=S('dartus')), 0), ('slider', SLIDER, 0.8)],
+               end_sub='e receba plantas e valores no Artus e no Dualité', **COMMON)
+
 ed.render(cfg, OUT)
 if not os.environ.get('TEST'):  # musica original segue por baixo da tela final
     tot = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout)

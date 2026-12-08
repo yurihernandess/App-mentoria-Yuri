@@ -80,6 +80,26 @@ Um studio compacto, pensado metro a metro, para morar ou alugar.
 
 ---
 
+## 5. Decorado ZR3 · Artus e Dualité (vídeo DART.mp4 · 35 s · cards que sobem + final escuro)
+
+**Texto principal**
+Uma planta, dois endereços.
+
+O decorado da ZR3 mostra uma planta que existe em dois empreendimentos da construtora:
+• Artus, no Anita Garibaldi, com entrega prevista para março/2028
+• Dualité, no Glória, a 2 minutos da BR-101
+
+Para o investidor, isso significa escolher a localização que faz mais sentido para a sua estratégia sem abrir mão da planta.
+
+No vídeo, você vê o mesmo ambiente em obra e decorado, no mesmo ângulo.
+
+👉 Toque em Saiba mais e receba plantas e valores dos dois empreendimentos.
+
+**Título:** Decorado ZR3 · uma planta, dois endereços
+**Descrição:** Artus (Anita Garibaldi) e Dualité (Glória)
+
+---
+
 ## Configuração sugerida da campanha
 
 | Item | Recomendação |

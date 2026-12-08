@@ -131,3 +131,10 @@ Ainda não usados: o mapa 3D com trajeto e o mapa do Brasil com contador.
 - Cadeado nos quadros da revelação.
 - Final com a página rolando para cima e grade de 6 cards em loop.
 - Rodapé "Salve o post e comente «PALAVRA»" (orgânico) ou "Toque em «Saiba mais»" (anúncio).
+
+## Regra de corte de fala (desde 08/12/2026, após erro "piscina, academia" → "psidemia")
+1. Nunca cortar por timestamp de transcrição. Cortar só **dentro de silêncios detectados no áudio** (`cuts.tight()`: `silencedetect -34dB`, pausas > 0,38 s viram ~0,23 s; a fala inteira fica).
+2. Remover uma frase inteira só se ela começar e terminar em silêncio, e só com motivo (erro, repetição). Nunca remover fala útil para "encurtar".
+3. QA obrigatório antes de entregar: **transcrever o vídeo FINAL** e comparar palavra a palavra com o bruto. Qualquer palavra faltando ou deformada reprova o render.
+4. Dado mostrado na tela (área, preço, planta) vem do material oficial da construtora. Conferir a legenda de cada imagem: a planta 5 do Costa Park é a Suíte+1Q **opcional de 63 m²**, e não "54 m²".
+5. Quando a fala cita planta, imóvel ou área comum, usar a imagem real (Drive) no card. Desenho esquemático só se não houver imagem.

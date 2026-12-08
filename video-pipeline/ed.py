@@ -235,6 +235,40 @@ def c_still(t, dur, p):
     c = photo(p['img'], CW, CH).copy(); return c
 CARDS['still'] = c_still
 
+_PL = {}
+def plan_img(path, crop, mw, mh):
+    k = (path, crop, mw, mh)
+    if k not in _PL:
+        im = Image.open(path).convert('RGBA'); w, h = im.size
+        im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h))); im.thumbnail((mw, mh), Image.LANCZOS); _PL[k] = im
+    return _PL[k]
+def c_plantas(t, dur, p):
+    """plantas reais lado a lado no tempo: p['plans']=[(img,crop,nome,area,sub)], p['at']=[t de entrada de cada uma]"""
+    c, d = bg(False); kick(d, p['kicker'], False); head(d, p['t1'], p['t2'], False)
+    at = p['at']; i = max([j for j, a in enumerate(at) if t >= a] or [-1])
+    box_ = (56, 330, CW - 56, 975); bw, bh = box_[2] - box_[0], box_[3] - box_[1]
+    d.rounded_rectangle(box_, 22, fill=(236, 233, 226))
+    def put(j, x0=None, x1=None):
+        img, crop, *_ = p['plans'][j]; im = plan_img(img, crop, bw - 40, bh - 40)
+        ox, oy = box_[0] + (bw - im.width) // 2, box_[1] + (bh - im.height) // 2
+        if x0 is None: c.alpha_composite(im, (ox, oy)); return
+        a, b = max(ox, x0), min(ox + im.width, x1)
+        if b > a: c.alpha_composite(im.crop((a - ox, 0, b - ox, im.height)), (a, oy))
+    if i >= 0:
+        q = ease(clamp((t - at[i]) / 0.45), 'io'); x = box_[0] + int(bw * q)
+        if i > 0: put(i - 1, x, box_[2])
+        put(i, box_[0], x)
+        d = ImageDraw.Draw(c)
+        if q < 1: d.line((x, box_[1] - 10, x, box_[3] + 10), fill=INK, width=4)
+        _, _, nome, area, sub = p['plans'][i]; a = ease(clamp((t - at[i] - 0.15) / 0.35), 'out')
+        d.rounded_rectangle((56, 995, CW - 56, 1075), 14, fill=INK)
+        d.text((84, 1035), nome, font=F('InterDisplay-Black.otf', 40), fill=(255, 255, 255), anchor='lm')
+        f = F(SERIFB, 46); d.text((CW - 84, 1035 + 8 * (1 - a)), area, font=f, fill=YEL, anchor='rm')
+        for j in range(len(at)):
+            d.ellipse((CW / 2 - 40 + j * 30 - 6, 1205 - 6, CW / 2 - 40 + j * 30 + 6, 1205 + 6), fill=INK if j == i else (200, 198, 192))
+    d.text((56, 1240), p['note'], font=F(MONOR, 18), fill=GREY); return c
+CARDS['plantas'] = c_plantas
+
 # ================= montagem =================
 def wipe_line(im, x, y_mid):
     d = ImageDraw.Draw(im); d.line((x, 0, x, im.height), fill=(255, 255, 255), width=5)
@@ -296,7 +330,7 @@ def render(cfg, OUT):
             if on and T < b + 0.1: d.rounded_rectangle((x - 10, y - 40, x + ww + 10, y + 34), 10, fill=YEL); d.text((x, y), w, font=f, fill=INK, anchor='lm')
             else: d.text((x, y), w, font=f, fill=(255, 255, 255) if on else (230, 230, 230), anchor='lm', stroke_width=5, stroke_fill=(0, 0, 0))
             x += ww + sp
-    TRACK = cfg.get('track')
+    TRACK = cfg.get('track'); TZ = cfg.get('track_zoom', (1.0,))
     def track_crop(im, T):
         ks = TRACK
         if T <= ks[0][0]: k = ks[0][1:]
@@ -305,7 +339,7 @@ def render(cfg, OUT):
             for (t0, *a), (t1, *b) in zip(ks, ks[1:]):
                 if t0 <= T <= t1:
                     u = (T - t0) / (t1 - t0) if t1 > t0 else 1; u = u * u * (3 - 2 * u); k = [x + (y - x) * u for x, y in zip(a, b)]; break
-        cx, cy, z = k; w, h = im.width / z, im.height / z
+        cx, cy, z = k; z = z * TZ[sum(1 for s_, _ in SEGS if T >= s_) % len(TZ)]; w, h = im.width / z, im.height / z
         x0 = min(max(cx * im.width - w / 2, 0), im.width - w); y0 = min(max(cy * im.height - h / 2, 0), im.height - h)
         return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((CW, CH), Image.BICUBIC)
     ZL = cfg.get('zoom', (1.0, 1.18)) if not TRACK else (1.0,)

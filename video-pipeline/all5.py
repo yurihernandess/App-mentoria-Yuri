@@ -1,7 +1,7 @@
 """Refacao dos 5 videos no motor editorial v2. Uso: python3 all5.py P|Z|A|B|C out.mp4"""
 import sys, os, json, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ed
+import ed, cuts
 K, OUT = sys.argv[1], sys.argv[2]
 
 def port(path, start, end):
@@ -72,27 +72,36 @@ else:
     QUOTE_C = dict(kicker='A PERGUNTA QUE MAIS OUÇO', text='Acho melhor esperar o ano que vem.', who='Será mesmo?')
     JUROS = dict(kicker='JUROS DO MCMV', pre='Taxas em torno de', value='6 a 10', suffix='%', accent='ao ano, conforme\na faixa de renda',
                  note='TAXAS DEFINIDAS PELAS REGRAS DO PROGRAMA PARA CADA FAIXA')
+    PLANTAS = dict(kicker='COSTA PARK · PLANTAS', t1='Três plantas,', t2='um só home club.', at=[1.95, 2.95, 4.0],
+                   plans=[('costapark/inovar/planta_8.png', (0.235, 0.025, 0.765, 0.955), 'Studio', '33 m²', ''),
+                          ('costapark/inovar/planta_7.png', (0.33, 0.005, 0.775, 0.98), 'Suíte + 1Q', '51 a 52 m²', ''),
+                          ('costapark/inovar/planta_4.png', (0.15, 0.035, 0.81, 0.975), 'Suíte + 2Q', '63 m²', '')],
+                   note='PLANTAS HUMANIZADAS INOVARIC · IMAGENS ILUSTRATIVAS')
+    CITY2 = dict(CITY, t1='Transversal da', t2='Benjamin Constant.')
+    STUDIO = dict(kicker='STUDIO · 33 m²', pre='Sair do aluguel a partir de', value='279.999', prefix='R$ ', accent='com entrada de\nR$ 20 mil',
+                  note='TABELA INOVARIC · VALORES SUJEITOS A ALTERAÇÃO E ANÁLISE DE CRÉDITO')
     if K == 'A':
         cfg = dict(src='costapark/sdr/IMG_9109.mp4', asrc='costapark/videos/IMG_9109.mov', words=TR['IMG_9109']['words'],
-                   segs=[(2.40, 14.75), (14.85, 20.40), (21.55, 26.60), (26.65, 38.40), (39.95, 41.30), (44.75, 50.85)],
+                   segs=cuts.tight('costapark/videos/IMG_9109.mov', 2.75, 50.68, minsil=0.38),
                    title='Desanimou com o mercado?', accent='o Minha Casa Minha Vida não mudou', sub='(Costa Park · Costa e Silva · Joinville)',
-                   items=[('01', 'O mercado'), ('02', 'As taxas'), ('03', 'O bairro'), ('04', 'O clube'), ('05', 'A renda')], sect=[2.4, 14.85, 29.0, 35.0, 44.75],
+                   items=[('01', 'O mercado'), ('02', 'As taxas'), ('03', 'O bairro'), ('04', 'O clube'), ('05', 'A renda')], sect=[2.75, 14.85, 29.0, 35.0, 44.75],
                    cards=[(8.60, 14.20, 'quote', QUOTE_A), (21.60, 26.55, 'compare', COMPARE), (29.20, 33.95, 'city', CITY), (35.25, 41.30, 'reveal', REVEAL), (45.10, 48.10, 'num', RENDA)],
                    end_thumbs=[('city', CITY, 2.0), ('reveal', REVEAL, 1.2), ('compare', COMPARE, 2.0), ('quote', QUOTE_A, 1.4), ('num', RENDA, 1.2), ('slider', SLIDER, 1.0)])
     elif K == 'B':
         cfg = dict(src='costapark/sdr/IMG_9107.mp4', asrc='costapark/videos/IMG_9107.mov', words=TR['IMG_9107']['words'],
-                   segs=[(2.75, 7.25), (11.05, 21.60), (23.25, 24.55), (25.35, 30.40), (30.45, 36.00), (36.50, 41.00), (41.75, 45.20)],
-                   track=[(0, .52, .53, 2.6), (10, .5, .53, 2.5), (14, .5, .54, 2.1), (18, .5, .56, 1.6), (22, .5, .60, 1.2), (24.6, .5, .62, 1.12),
-                          (24.61, .5, .58, 2.0), (41.3, .5, .58, 2.0), (41.31, .5, .42, 1.08), (46, .5, .42, 1.08)],
+                   segs=cuts.tight('costapark/videos/IMG_9107.mov', 3.05, 45.40, minsil=0.38),
+                   track=[(0, .52, .53, 2.6), (10, .5, .53, 2.5), (14, .5, .54, 2.1), (18, .5, .56, 1.6), (22, .5, .60, 1.2), (25.05, .5, .62, 1.12),
+                          (25.06, .5, .58, 2.0), (41.32, .5, .58, 2.0), (41.33, .5, .42, 1.08), (46, .5, .42, 1.08)], track_zoom=(1.0, 1.08),
                    title='Costa Park', accent='home club pelo Minha Casa Minha Vida', sub='(Costa e Silva · Joinville)',
-                   items=[('01', 'O bairro'), ('02', 'O lazer'), ('03', 'O clube'), ('04', 'As plantas'), ('05', 'O studio')], sect=[2.75, 18.7, 25.35, 30.45, 36.5],
-                   cards=[(2.75, 7.25, 'city', CITY), (20.60, 24.55, 'slider', SLIDER), (25.35, 30.40, 'reveal', REVEAL), (30.45, 36.00, 'exploded', EXPL), (36.50, 41.00, 'blueprint', BLUE)],
-                   end_thumbs=[('city', CITY, 2.0), ('slider', SLIDER, 1.0), ('reveal', REVEAL, 1.2), ('exploded', EXPL, 1.2), ('blueprint', BLUE, 1.0), ('num', RENDA, 1.2)])
+                   items=[('01', 'O bairro'), ('02', 'O lazer'), ('03', 'O clube'), ('04', 'As plantas'), ('05', 'O studio')], sect=[3.05, 18.7, 25.3, 30.45, 36.5],
+                   cards=[(7.55, 10.90, 'city', CITY2), (20.50, 24.90, 'reveal', REVEAL), (25.30, 30.42, 'slider', SLIDER),
+                          (30.45, 36.40, 'plantas', PLANTAS), (36.50, 41.20, 'num', STUDIO)],
+                   end_thumbs=[('plantas', PLANTAS, 2.2), ('city', CITY2, 2.0), ('reveal', REVEAL, 1.2), ('plantas', PLANTAS, 3.2), ('slider', SLIDER, 1.0), ('plantas', PLANTAS, 4.3)])
     else:
         cfg = dict(src='costapark/sdr/IMG_9108.mp4', asrc='costapark/videos/IMG_9108.mov', words=TR['IMG_9108']['words'],
-                   segs=[(3.15, 14.50), (15.15, 28.30), (28.95, 38.60)],
+                   segs=cuts.tight('costapark/videos/IMG_9108.mov', 3.40, 38.33, minsil=0.38),
                    title='Esperar o ano que vem?', accent='ou comprar pelo Minha Casa Minha Vida', sub='(Costa Park · Costa e Silva · Joinville)',
-                   items=[('01', 'A dúvida'), ('02', 'O programa'), ('03', 'Os juros'), ('04', 'Os bancos'), ('05', 'O Costa Park')], sect=[3.15, 15.15, 23.7, 28.95, 34.95],
+                   items=[('01', 'A dúvida'), ('02', 'O programa'), ('03', 'Os juros'), ('04', 'Os bancos'), ('05', 'O Costa Park')], sect=[3.4, 15.15, 23.7, 28.95, 34.95],
                    cards=[(7.20, 11.40, 'quote', QUOTE_C), (23.70, 28.30, 'num', JUROS), (28.95, 34.65, 'compare', COMPARE), (34.95, 38.60, 'city', CITY)],
                    end_thumbs=[('quote', QUOTE_C, 1.4), ('num', JUROS, 1.2), ('compare', COMPARE, 2.0), ('city', CITY, 2.0), ('blueprint', BLUE, 1.0), ('reveal', REVEAL, 1.2)])
     cfg.update(COMMON)

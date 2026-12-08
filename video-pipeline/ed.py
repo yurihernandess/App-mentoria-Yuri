@@ -165,7 +165,7 @@ def c_city(t, dur, p):
     elif a > 0:
         d.rounded_rectangle((56, 900, CW - 56, 1030), 18, fill=(17, 17, 17)); d.text((84, 942), p['tag1'], font=F('Inter-Bold.otf', 36), fill=(255, 255, 255), anchor='lm')
         d.text((84, 992), p['tag2'], font=F(MONOR, 22), fill=(180, 180, 180), anchor='lm')
-    note(d, 'FACHADA: IMAGEM ILUSTRATIVA INOVARIC · MAPA ESQUEMÁTICO' if p.get('photo') else 'REPRESENTAÇÃO ESQUEMÁTICA · SEM ESCALA', False); return c
+    note(d, p.get('pnote', 'FACHADA: IMAGEM ILUSTRATIVA INOVARIC · MAPA ESQUEMÁTICO') if p.get('photo') else 'REPRESENTAÇÃO ESQUEMÁTICA · SEM ESCALA', False); return c
 
 def c_exploded(t, dur, p):
     c, d = bg(); kick(d, p['kicker']); head(d, p['t1'], p['t2'])
@@ -581,6 +581,7 @@ def render(cfg, OUT):
         intro(fr, T)
         cap_word(fr, T, 1560 if not on else 1695)
         # linha do tempo horizontal
+        if on and cfg.get('pip_hide_tl'): return fr
         n = len(items); i0 = act_sec(T); x0, x1, y = 80, W - 80, 1888; d = ImageDraw.Draw(fr)
         pr = (T - SEGS[0][0]) / max(0.1, SEGS[-1][1] - SEGS[0][0])
         d.line((x0, y, x1, y), fill=(255, 255, 255, 110) if not on else (180, 180, 176), width=4); d.line((x0, y, x0 + (x1 - x0) * clamp(pr), y), fill=YEL if not on else RED, width=6)

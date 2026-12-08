@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 import engine as E
 from engine import fl, ease, W, H, FPS
 
-PAPER = (246, 245, 241); INK = (17, 17, 17); GREY = (140, 140, 136); RED = (214, 48, 39); YEL = (255, 233, 74); CARD = (14, 14, 16)
+PAPER = (246, 245, 241); INK = (17, 17, 17); GREY = (140, 140, 136); RED = (214, 48, 39); YEL = (230, 246, 92); CARD = (14, 14, 16)
 BLUE = (28, 74, 190); CITY = (242, 241, 236)
 SERIF = '/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf'
 SERIFB = '/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf'
@@ -136,9 +136,16 @@ def c_city(t, dur, p):
     if b > 0:
         px, py = iso(cx, cy, s, 3 * 1.6 + 0.55, 2 * 1.6 + 0.55, 3.6)
         py -= 30 + 30 * b
+        if p.get('badge'): d.text((px, py - 46), p['badge'], font=F('InterDisplay-Black.otf', 40), fill=(230, 180, 0), anchor='ms')
         d.ellipse((px - 22, py - 22, px + 22, py + 22), fill=RED); d.polygon([(px - 14, py + 12), (px + 14, py + 12), (px, py + 44)], fill=RED); d.ellipse((px - 8, py - 8, px + 8, py + 8), fill=(255, 255, 255))
     a = ease(clamp((t - 1.5) / 0.4))
-    if a > 0:
+    if a > 0 and p.get('stats'):
+        d.rounded_rectangle((56, 900, CW - 56, 1040), 14, fill=(28, 28, 30)); n = len(p['stats']); cw_ = (CW - 112) / n
+        for i, (v, lab) in enumerate(p['stats']):
+            q = ease(clamp((t - 1.5 - i * 0.15) / 0.3)); x = 56 + 28 + i * cw_
+            d.text((x, 960), v, font=fitf(d, v, 'InterDisplay-Black.otf', 44, cw_ - 30), fill=(255, 214, 0, int(255 * q)), anchor='lm')
+            d.text((x, 1008), lab, font=F('Inter-Medium.otf', 20), fill=(190, 190, 190, int(255 * q)), anchor='lm')
+    elif a > 0:
         d.rounded_rectangle((56, 900, CW - 56, 1030), 18, fill=(17, 17, 17)); d.text((84, 942), p['tag1'], font=F('Inter-Bold.otf', 36), fill=(255, 255, 255), anchor='lm')
         d.text((84, 992), p['tag2'], font=F(MONOR, 22), fill=(180, 180, 180), anchor='lm')
     note(d, 'REPRESENTAÇÃO ESQUEMÁTICA · SEM ESCALA', False); return c
@@ -210,7 +217,10 @@ def c_reveal(t, dur, p):
     slots = [(56, 350, CW - 56, 610), (56, 626, CW / 2 - 8, 826), (CW / 2 + 8, 626, CW - 56, 826), (56, 842, CW / 2 - 8, 1042), (CW / 2 + 8, 842, CW - 56, 1042)]
     for i, ((x0, y0, x1, y1), (path, lab)) in enumerate(zip(slots, p['imgs'])):
         a = ease(clamp((t - 0.25 - i * 0.32) / 0.35), 'out'); w, h = int(x1 - x0), int(y1 - y0)
-        d.rounded_rectangle((x0, y0, x1, y1), 16, outline=(60, 60, 64), width=2)
+        d.rounded_rectangle((x0, y0, x1, y1), 16, fill=(30, 30, 34), outline=(60, 60, 64), width=2)
+        if a < 1:
+            lx, ly = (x0 + x1) / 2, (y0 + y1) / 2; d.rounded_rectangle((lx - 16, ly - 4, lx + 16, ly + 22), 5, fill=(150, 150, 150)); d.arc((lx - 11, ly - 22, lx + 11, ly + 4), 180, 360, fill=(150, 150, 150), width=4)
+            d.text((x0 + 16, y1 - 28), lab, font=F(MONO, 16), fill=(110, 110, 110), anchor='lm')
         if a <= 0: continue
         ph = photo(path, w, h).copy(); ph.putalpha(Image.eval(rmask(w, h, 16), lambda v: int(v * a)))
         c.alpha_composite(ph, (int(x0), int(y0 + 20 * (1 - a)))); d = ImageDraw.Draw(c)
@@ -220,12 +230,23 @@ def c_reveal(t, dur, p):
 
 CARDS = dict(num=c_num, quote=c_quote, compare=c_compare, city=c_city, exploded=c_exploded, blueprint=c_blueprint, slider=c_slider, reveal=c_reveal)
 
+
+def c_still(t, dur, p):
+    c = photo(p['img'], CW, CH).copy(); return c
+CARDS['still'] = c_still
+
 # ================= montagem =================
+def wipe_line(im, x, y_mid):
+    d = ImageDraw.Draw(im); d.line((x, 0, x, im.height), fill=(255, 255, 255), width=5)
+    d.ellipse((x - 26, y_mid - 26, x + 26, y_mid + 26), fill=(255, 255, 255), outline=(200, 200, 200))
+    d.rectangle((x - 8, y_mid - 9, x - 3, y_mid + 9), fill=INK); d.rectangle((x + 3, y_mid - 9, x + 8, y_mid + 9), fill=INK)
+
 def render(cfg, OUT):
     SRC = cfg['src']; SEGS = [(round(a * FPS) / FPS, round(a * FPS) / FPS + round((b - a) * FPS) / FPS) for a, b in cfg['segs']]
-    FIX = cfg.get('fix', {})
+    FIX = cfg.get('fix', {}); END = cfg.get('end', 4.2)
+    BODY = sum(round((e - s) * FPS) for s, e in SEGS) / FPS; TOTAL = BODY + END
     words = []
-    for a, b, w in cfg['words']:
+    for a, b, w in cfg.get('words', []):
         if not any(s - 0.2 <= a < e for s, e in SEGS): continue
         w2 = FIX.get(w.strip(',.?!'), w.strip(',.?!'))
         if w2: words.append((a, b, w2))
@@ -235,27 +256,33 @@ def render(cfg, OUT):
         if len(cur) == 3 or w[2].lower() in cfg.get('breaks', ()): groups.append(cur); cur = []
     if cur: groups.append(cur)
     items, sect, cards = cfg['items'], cfg['sect'], cfg['cards']
-    base = Image.new('RGBA', (W, H), PAPER + (255,)); dots(base); d = ImageDraw.Draw(base)
-    d.text((60, 52), cfg.get('brandline', 'HERNANDES · JOINVILLE'), font=F(MONOR, 20), fill=GREY)
-    d.text((W - 60, 52), '@imobiliariahernandes', font=F(MONOR, 20), fill=GREY, anchor='ra')
+    page = Image.new('RGBA', (W, H), PAPER + (255,))
+    vg = Image.new('RGBA', (W, 500), (0, 0, 0, 0)); vd = ImageDraw.Draw(vg)
+    for i in range(500): vd.line((0, i, W, i), fill=(225, 224, 220, int(150 * (1 - i / 500))))
+    page.alpha_composite(vg); dots(page); d = ImageDraw.Draw(page)
+    d.text((60, 52), '@imobiliariahernandes', font=F(MONOR, 22), fill=(170, 170, 166))
     d.text((W / 2, 175), cfg['title'], font=fitf(d, cfg['title'], 'InterDisplay-Black.otf', 104, W - 100), fill=INK, anchor='ms')
     f = fitf(d, cfg['accent'], SERIF, 58, W - 160); tw = d.textlength(cfg['accent'], font=f)
     d.text((W / 2 - 22, 250), cfg['accent'], font=f, fill=RED, anchor='ms'); star(d, W / 2 + tw / 2 + 6, 232, 15, RED)
     d.text((W / 2, 300), cfg['sub'], font=F('Inter-Medium.otf', 28), fill=GREY, anchor='ms')
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((CX0 + 6, CY0 + 18, CX0 + CW + 6, CY0 + CH + 18), RAD, fill=(0, 0, 0, 60)); base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+    base = page.copy(); sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((CX0 + 6, CY0 + 18, CX0 + CW + 6, CY0 + CH + 18), RAD, fill=(0, 0, 0, 60)); base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
     MASK = rmask(CW, CH, RAD)
+    def timer(fr, ot):
+        r = max(0, int(math.ceil(TOTAL - ot))); ImageDraw.Draw(fr).text((W - 60, 52), f'0:{r:02d}', font=F(MONOR, 22), fill=(170, 170, 166), anchor='ra')
     def index(fr, T):
         d = ImageDraw.Draw(fr); act = max([i for i, s in enumerate(sect) if T >= s - 0.01] or [-1])
         for i, (n, name) in enumerate(items):
             y = CY0 + 30 + i * 62
             if i == act:
-                f = F('Inter-Bold.otf', 27); tw = d.textlength(name, font=f); p = ease(clamp((T - sect[i]) / 0.35)); d.rectangle((50, y - 22, 50 + (96 + tw) * p, y + 22), fill=YEL)
+                f = F('Inter-Bold.otf', 27); tw = d.textlength(name, font=f); p = ease(clamp((T - sect[i]) / 0.35)); d.rectangle((50, y - 22, 50 + 46 * min(1, p * 3), y + 22), fill=YEL)
             d.text((60, y), n, font=F(MONO, 26), fill=INK if i <= act else (190, 190, 186), anchor='lm')
-            if i <= act: d.text((104, y), name, font=F('Inter-Bold.otf' if i == act else 'Inter-Medium.otf', 27), fill=INK if i == act else (95, 95, 92), anchor='lm')
+            if i <= act:
+                vis = name if i != act else name[:int(len(name) * clamp((T - sect[i]) / 0.3) + 0.999)]
+                d.text((104, y), vis, font=F('Inter-Bold.otf' if i == act else 'Inter-Medium.otf', 27), fill=INK if i == act else (110, 110, 106), anchor='lm')
     def bottom(fr):
         d = ImageDraw.Draw(fr); y = 1765; a, k = cfg['cta'][0], cfg['cta'][1]; f = F('InterDisplay-Black.otf', 44)
         wa, wk = d.textlength(a, font=f), d.textlength(k, font=F(SERIFB, 50)); x = W / 2 - (wa + wk) / 2
-        d.text((x, y), a, font=f, fill=INK, anchor='ls'); d.rectangle((x + wa - 6, y - 40, x + wa + wk + 6, y + 10), fill=YEL); d.text((x + wa, y), k, font=F(SERIFB, 50), fill=RED, anchor='ls')
+        d.text((x, y), a, font=f, fill=INK, anchor='ls'); d.rectangle((x + wa - 6, y - 40, x + wa + wk + 6, y + 10), fill=YEL); d.text((x + wa, y), k, font=F(SERIFB, 50), fill=INK, anchor='ls')
         d.text((W / 2, y + 48), cfg['cta'][2], font=F('Inter-Medium.otf', 24), fill=GREY, anchor='ms')
     def captions(fr, T):
         g = next((g for g in groups if g[0][0] - 0.05 <= T < g[-1][1] + 0.1), None)
@@ -269,68 +296,101 @@ def render(cfg, OUT):
             if on and T < b + 0.1: d.rounded_rectangle((x - 10, y - 40, x + ww + 10, y + 34), 10, fill=YEL); d.text((x, y), w, font=f, fill=INK, anchor='lm')
             else: d.text((x, y), w, font=f, fill=(255, 255, 255) if on else (230, 230, 230), anchor='lm', stroke_width=5, stroke_fill=(0, 0, 0))
             x += ww + sp
-    def zoom_at(T): return [1.0, 1.18][sum(1 for s, _ in SEGS if T >= s) % 2]
-    def frame(vid, T):
-        fr = base.copy(); index(fr, T); z = zoom_at(T)
+    TRACK = cfg.get('track')
+    def track_crop(im, T):
+        ks = TRACK
+        if T <= ks[0][0]: k = ks[0][1:]
+        elif T >= ks[-1][0]: k = ks[-1][1:]
+        else:
+            for (t0, *a), (t1, *b) in zip(ks, ks[1:]):
+                if t0 <= T <= t1:
+                    u = (T - t0) / (t1 - t0) if t1 > t0 else 1; u = u * u * (3 - 2 * u); k = [x + (y - x) * u for x, y in zip(a, b)]; break
+        cx, cy, z = k; w, h = im.width / z, im.height / z
+        x0 = min(max(cx * im.width - w / 2, 0), im.width - w); y0 = min(max(cy * im.height - h / 2, 0), im.height - h)
+        return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((CW, CH), Image.BICUBIC)
+    ZL = cfg.get('zoom', (1.0, 1.18)) if not TRACK else (1.0,)
+    def zoom_at(T): return ZL[sum(1 for s, _ in SEGS if T >= s) % len(ZL)]
+    WIPE = 0.42
+    def frame(vid, T, ot):
+        fr = base.copy(); index(fr, T); timer(fr, ot); z = zoom_at(T)
         if z > 1: cw, ch = CW / z, CH / z; cx, cy = CW / 2, CH * cfg.get('face_y', 0.36); vid = vid.crop((cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)).resize((CW, CH), Image.BICUBIC)
-        inner = vid.convert('RGBA'); sc = 1.0
+        inner = vid.convert('RGBA'); line = None
         for a, b, k, p in cards:
             if a <= T < b:
-                ci = CARDS[k](T - a, b - a, p); al = min(clamp((T - a) / 0.18), clamp((b - T) / 0.18))
-                ci.putalpha(Image.eval(ci.getchannel('A'), lambda v: int(v * al))); inner.alpha_composite(ci)
-                if T < a + 0.3: sc = 0.965 + 0.035 * ease((T - a) / 0.3)
-        if sc < 1: small = inner.resize((int(CW * sc), int(CH * sc)), Image.BICUBIC); inner = Image.new('RGBA', (CW, CH), PAPER + (255,)); inner.paste(small, ((CW - small.width) // 2, (CH - small.height) // 2))
+                ci = CARDS[k](T - a, b - a, p)
+                pin = clamp((T - a) / WIPE); pout = clamp((T - (b - WIPE)) / WIPE) if b < cfg.get('hold_last', 9e9) else 0
+                if pin < 1:  # linha entra da esquerda e revela o card
+                    x = int(CW * ease(pin, 'io')); inner.alpha_composite(ci.crop((0, 0, max(1, x), CH)), (0, 0)); line = x
+                elif pout > 0:  # linha sai e devolve o video
+                    x = int(CW * ease(pout, 'io'))
+                    if x < CW: inner.alpha_composite(ci.crop((x, 0, CW, CH)), (x, 0))
+                    line = x
+                else: inner.alpha_composite(ci)
+        if line is not None and 0 < line < CW: wipe_line(inner, line, CH // 2)
         lay = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); lay.paste(inner, (0, 0), MASK); fr.alpha_composite(lay, (CX0, CY0)); captions(fr, T); bottom(fr)
         return fr
-    def end_frames(dur):
-        th_ = []
-        for k, p, t in cfg['end_thumbs']:
-            im = CARDS[k](t, t, p).resize((300, 533), Image.LANCZOS); l = Image.new('RGBA', (300, 533), (0, 0, 0, 0)); l.paste(im, (0, 0), rmask(300, 533, 22)); th_.append(l)
-        bgi = Image.new('RGBA', (W, H), PAPER + (255,)); dots(bgi); out = []
-        LG = Image.open(E.ROOT + '/brand/logo_full.png').convert('RGBA'); LG.thumbnail((440, 330), Image.LANCZOS)
-        for i in range(int(dur * FPS)):
-            t = i / FPS; fr = bgi.copy(); d = ImageDraw.Draw(fr)
-            for k, l in enumerate(th_):
-                a = ease(clamp((t - k * 0.12) / 0.4), 'out')
-                if a > 0: ll = l.copy(); ll.putalpha(Image.eval(ll.getchannel('A'), lambda v: int(v * a))); fr.alpha_composite(ll, (60 + k * 330, int(230 + 60 * (1 - a))))
-            a = ease(clamp((t - 0.45) / 0.4))
+    LG = Image.open(E.ROOT + '/brand/logo_full.png').convert('RGBA'); LG.thumbnail((300, 225), Image.LANCZOS)
+    def end_frames(dur, last):
+        th = cfg['end_thumbs'][:6]; TW, TH = 280, 498; out = []
+        xs = [W / 2 - TW * 1.5 - 22 + i * (TW + 22) for i in range(3)]
+        bgi = Image.new('RGBA', (W, H), PAPER + (255,)); dots(bgi)
+        for i in range(int(round(dur * FPS))):
+            t = i / FPS; ot = BODY + t
+            sc = ease(clamp(t / 0.55), 'io')
+            fr = bgi.copy()
+            if sc < 1:  # pagina rola pra cima
+                fr.alpha_composite(last, (0, int(-H * 0.75 * sc)))
+            for j, (k, p, t0) in enumerate(th):
+                row, col = j // 3, j % 3; a = ease(clamp((t - 0.35 - j * 0.07) / 0.45), 'out')
+                if a <= 0: continue
+                tt = t0 + ((t - 0.35) % 2.6) if k not in ('still',) else 0
+                im = CARDS[k](min(tt, t0 + 2.6), 3.0, p).resize((TW, TH), Image.BILINEAR); l = Image.new('RGBA', (TW, TH), (0, 0, 0, 0)); l.paste(im, (0, 0), rmask(TW, TH, 20))
+                y = (80 if row == 0 else 900) + int(120 * (1 - a)) * (1 if row else -1) * -1
+                l.putalpha(Image.eval(l.getchannel('A'), lambda v: int(v * a))); fr.alpha_composite(l, (int(xs[col]), y))
+            d = ImageDraw.Draw(fr); a = ease(clamp((t - 0.6) / 0.4))
             if a > 0:
-                s1, s2 = cfg['end_cta']; f = F('InterDisplay-Black.otf', 84); fb = F(SERIFB, 92); w1, w2 = d.textlength(s1, font=f), d.textlength(s2, font=fb); x = W / 2 - (w1 + w2) / 2; y = 990
-                d.text((x, y), s1, font=f, fill=INK, anchor='ls'); d.rectangle((x + w1 - 8, y - 78, x + w1 + (w2 + 16) * a - 8, y + 16), fill=YEL); d.text((x + w1, y), s2, font=fb, fill=RED, anchor='ls')
-                d.text((W / 2, y + 76), cfg['end_sub'], font=F('Inter-Medium.otf', 34), fill=(80, 80, 78), anchor='ms')
-            b = ease(clamp((t - 0.9) / 0.4))
+                s1, s2 = cfg['end_cta']; f = F('InterDisplay-Black.otf', 78); fb = F(SERIFB, 86); w1, w2 = d.textlength(s1, font=f), d.textlength(s2, font=fb); x = W / 2 - (w1 + w2) / 2; y = 720
+                d.text((x, y), s1, font=f, fill=INK, anchor='ls'); d.rectangle((x + w1 - 8, y - 72, x + w1 + (w2 + 16) * a - 8, y + 16), fill=YEL); d.text((x + w1, y), s2, font=fb, fill=INK, anchor='ls')
+                d.text((W / 2, y + 70), cfg['end_sub'], font=fitf(d, cfg['end_sub'], 'InterDisplay-Black.otf', 40, W - 120), fill=INK, anchor='ms')
+            b = ease(clamp((t - 1.0) / 0.4))
             if b > 0:
-                lg = LG.copy(); lg.putalpha(Image.eval(lg.getchannel('A'), lambda v: int(v * b))); fr.alpha_composite(lg, ((W - lg.width) // 2, 1200))
-                d.text((W / 2, 1610), 'WhatsApp (47) 92001-5396 · @imobiliariahernandes', font=F('Inter-SemiBold.otf', 30), fill=INK, anchor='ms')
-                d.text((W / 2, 1660), 'Hernandes Negócios Imobiliários · CRECI 11540J', font=F(MONOR, 22), fill=GREY, anchor='ms')
-                for j, ln in enumerate(cfg['legal'].split('\n')): d.text((W / 2, 1710 + j * 32), ln, font=F('Inter-Regular.otf', 22), fill=GREY, anchor='ms')
-            out.append(fr)
+                lg = LG.copy(); lg.putalpha(Image.eval(lg.getchannel('A'), lambda v: int(v * b))); fr.alpha_composite(lg, ((W - lg.width) // 2, 1430))
+                d.text((W / 2, 1700), 'WhatsApp (47) 92001-5396 · @imobiliariahernandes · CRECI 11540J', font=F('Inter-SemiBold.otf', 24), fill=INK, anchor='ms')
+                for j, ln in enumerate(cfg['legal'].split('\n')): d.text((W / 2, 1745 + j * 30), ln, font=F('Inter-Regular.otf', 21), fill=GREY, anchor='ms')
+            timer(fr, ot); out.append(fr)
         return out
     if os.environ.get('TEST'):
         ims = []
         for T in [float(x) for x in os.environ['TEST'].split(',')]:
-            raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(T), '-i', SRC, '-frames:v', '1', '-vf', f'scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
-            ims.append(frame(Image.frombytes('RGB', (CW, CH), raw), T).convert('RGB').resize((432, 768)))
-        ims.append(end_frames(3.0)[85].convert('RGB').resize((432, 768)))
+            DW, DH = (1080, 1920) if TRACK else (CW, CH)
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(T), '-i', SRC, '-frames:v', '1', '-vf', f'scale={DW}:{DH}:force_original_aspect_ratio=increase,crop={DW}:{DH}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+            im = Image.frombytes('RGB', (DW, DH), raw)
+            if TRACK: im = track_crop(im, T)
+            ims.append(frame(im, T, 5.0).convert('RGB').resize((432, 768)))
+        ef = end_frames(END, frame(Image.new('RGB', (CW, CH)), 30, 30))
+        for k in (8, 30, 110): ims.append(ef[k].convert('RGB').resize((432, 768)))
         s = Image.new('RGB', (432 * len(ims), 768))
         for i, im in enumerate(ims): s.paste(im, (i * 432, 0))
         s.save(OUT + '.test.jpg'); return
     vidf = OUT + '.v.mp4'
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', vidf], stdin=subprocess.PIPE)
-    n = 0; QC = []
+    n = 0; QC = []; fr = None
     for s, e in SEGS:
-        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(s), '-t', str(e - s + 0.2), '-i', SRC, '-vf', f'scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH},fps=30', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        DW, DH = (1080, 1920) if TRACK else (CW, CH)
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(s), '-t', str(e - s + 0.2), '-i', SRC, '-vf', f'scale={DW}:{DH}:force_original_aspect_ratio=increase,crop={DW}:{DH},fps=30', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         last = None
         for k in range(round((e - s) * FPS)):
-            raw = dec.stdout.read(CW * CH * 3)
-            if len(raw) < CW * CH * 3: raw = last
-            last = raw; fr = frame(Image.frombytes('RGB', (CW, CH), raw), s + k / FPS)
+            raw = dec.stdout.read(DW * DH * 3)
+            if len(raw) < DW * DH * 3: raw = last
+            last = raw; T = s + k / FPS; im = Image.frombytes('RGB', (DW, DH), raw)
+            if TRACK: im = track_crop(im, T)
+            fr = frame(im, T, n / FPS)
             if n % int(FPS * 2) == 0: QC.append(fr.convert('RGB').resize((216, 384)))
             enc.stdin.write(fr.convert('RGB').tobytes()); n += 1
         dec.kill()
-    for fr in end_frames(cfg.get('end', 3.6)):
-        if n % int(FPS * 2) == 0: QC.append(fr.convert('RGB').resize((216, 384)))
-        enc.stdin.write(fr.convert('RGB').tobytes()); n += 1
+    for f2 in end_frames(END, fr):
+        if n % int(FPS * 1) == 0: QC.append(f2.convert('RGB').resize((216, 384)))
+        enc.stdin.write(f2.convert('RGB').tobytes()); n += 1
     enc.stdin.close(); enc.wait(); total = n / FPS
     cols = 12; rows = math.ceil(len(QC) / cols); sheet = Image.new('RGB', (216 * cols, 384 * rows), 'white')
     for i, q in enumerate(QC): sheet.paste(q, ((i % cols) * 216, (i // cols) * 384))
@@ -338,6 +398,10 @@ def render(cfg, OUT):
     ASRC = cfg.get('asrc', SRC)
     parts = ''.join(f"[1:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e - s - 0.03}:d=0.03[a{i}];" for i, (s, e) in enumerate(SEGS))
     cat = ''.join(f'[a{i}]' for i in range(len(SEGS))) + f'concat=n={len(SEGS)}:v=0:a=1[c];'
-    flt = parts + cat + f"[c]highpass=f=85,lowpass=f=12000,afftdn=nf=-28,equalizer=f=200:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=3,acompressor=ratio=4:threshold=-24dB:attack=5:release=80:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.95,apad=whole_dur={total}[out]"
+    if cfg.get('raw_audio'): proc = f"afade=t=out:st={BODY - 0.6}:d=0.6,loudnorm=I=-14:TP=-1.5"
+    else: proc = "highpass=f=85,lowpass=f=12000,afftdn=nf=-28,equalizer=f=200:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=3,acompressor=ratio=4:threshold=-24dB:attack=5:release=80:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.95"
+    flt = parts + cat + f"[c]{proc},apad=whole_dur={total}[out]"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vidf, '-i', ASRC, '-filter_complex', flt, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', str(total), '-movflags', '+faststart', OUT], check=True)
-    os.remove(vidf); print(OUT, 'total', round(total, 2))
+    os.remove(vidf)
+    v, a_ = [float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', st, '-show_entries', 'stream=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout) for st in ('v', 'a')]
+    print(OUT, 'total', round(total, 2), 'video', v, 'audio', a_, 'OK' if abs(v - a_) < 0.05 else 'DESSINCRONIZADO')

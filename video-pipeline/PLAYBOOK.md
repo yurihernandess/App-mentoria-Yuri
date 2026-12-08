@@ -112,3 +112,22 @@ Ainda não usados: o mapa 3D com trajeto e o mapa do Brasil com contador.
 - Anúncio pago usa o CTA "Toque em «Saiba mais»", porque anúncio não tem comentário.
 - Post orgânico usa "Comente «PALAVRA»".
 - Deixe a faixa das legendas (y 1090 a 1170 dentro do card) livre de conteúdo do card.
+
+## Processo obrigatório ao receber uma referência nova (desde 08/12/2026)
+1. **Destrinchar antes de editar.** Extrair quadros em alta de cada trecho, transcrever a narração e listar cada recurso: layout, tipografia, cores, transição, ritmo, CTA, elementos fixos e final.
+2. **Montar a lista de recursos** e decidir o que entra e o que não entra. O que não entrar precisa ter um motivo escrito (ex.: número sem fonte).
+3. **Conferir a entrega contra a lista, item por item,** e não só se "ficou bonito".
+4. **Antes de entregar:**
+   - Duração do vídeo igual à do áudio (o `ed.render` já imprime "OK" ou "DESSINCRONIZADO").
+   - Quem fala ocupa bem o card: se a pessoa está longe na rua, use `track` (crop que segue o corpo).
+   - Nenhum conteúdo do card fica embaixo da faixa de legendas.
+
+**Recursos da referência "10 animações" já no motor (`ed.py` v2):**
+- Transição com uma linha branca vertical e botão "‖" atravessando o card.
+- Cronômetro regressivo no topo direito e @ no topo esquerdo.
+- Marca-texto verde-limão só no número do item ativo, com o nome entrando letra por letra.
+- Kicker com a localização (ex.: "COSTA E SILVA · JOINVILLE").
+- Barra de dados no prédio 3D (m² · tipos · financiamento).
+- Cadeado nos quadros da revelação.
+- Final com a página rolando para cima e grade de 6 cards em loop.
+- Rodapé "Salve o post e comente «PALAVRA»" (orgânico) ou "Toque em «Saiba mais»" (anúncio).

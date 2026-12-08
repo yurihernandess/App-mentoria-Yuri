@@ -69,16 +69,17 @@ def c_quote(t, dur, p):
     c, d = bg(False); kick(d, p['kicker'], False)
     d.text((40, 330), '“', font=F(SERIFB, 260), fill=RED)
     words = p['text'].split(); lines = []; cur = ''
-    f = F(SERIFB, 76)
+    f = F(SERIFB, p.get('size', 76))
     for w in words:
         if d.textlength((cur + ' ' + w).strip(), font=f) > CW - 120: lines.append(cur); cur = w
         else: cur = (cur + ' ' + w).strip()
     lines.append(cur); n = len(words); shown = int(clamp((t - 0.2) / 1.4) * n + 0.999); k = 0; y = 480
     for ln in lines:
         ws = ln.split(); vis = ' '.join(ws[:max(0, shown - k)]); k += len(ws)
-        d.text((60, y), vis, font=f, fill=INK); y += 96
+        d.text((60, y), vis, font=f, fill=INK); y += int(f.size * 1.26)
     a = ease(clamp((t - 1.8) / 0.4))
-    if a > 0: d.rectangle((56, y + 40, 56 + 420 * a, y + 100), fill=YEL); d.text((70, y + 70), p['who'], font=F('Inter-Bold.otf', 34), fill=INK, anchor='lm')
+    if a > 0:
+        fw = F('Inter-Bold.otf', 34); ww = d.textlength(p['who'], font=fw) + 28; d.rectangle((56, y + 40, 56 + ww * a, y + 100), fill=YEL); d.text((70, y + 70), p['who'], font=fw, fill=INK, anchor='lm')
     return c
 
 def c_compare(t, dur, p):
@@ -285,6 +286,97 @@ def c_plantas(t, dur, p):
     d.text((56, 1240), p['note'], font=F(MONOR, 18), fill=GREY); return c
 CARDS['plantas'] = c_plantas
 
+def c_list(t, dur, p):
+    """checklist: itens entram e ganham check no tempo da fala. p: kicker,t1,t2,items=[(texto,t)],dark"""
+    dk = p.get('dark', False); c, d = bg(dk); kick(d, p['kicker'], dk); head(d, p['t1'], p['t2'], dk)
+    y = 420
+    for i, (txt, at) in enumerate(p['items']):
+        a = ease(clamp((t - at + 0.25) / 0.3), 'out')
+        if a <= 0: y += 150; continue
+        col = (250, 250, 250) if dk else INK; x = 56 - int(40 * (1 - a))
+        d.rounded_rectangle((x, y, CW - 56, y + 120), 18, fill=(30, 30, 34) if dk else (238, 236, 230))
+        b = ease(clamp((t - at) / 0.25), 'back'); cx, cy = x + 62, y + 60
+        d.ellipse((cx - 30, cy - 30, cx + 30, cy + 30), fill=YEL if b > 0.05 else ((60, 60, 64) if dk else (210, 208, 202)))
+        if b > 0.05: d.line([(cx - 14, cy), (cx - 4, cy + 11), (cx + 15, cy - 12)], fill=INK, width=7, joint='curve')
+        d.text((x + 116, cy), txt, font=fitf(d, txt, 'InterDisplay-Black.otf', 46, CW - 56 - x - 140), fill=col, anchor='lm'); y += 150
+    if p.get('note'): note(d, p['note'], dk)
+    return c
+
+def c_steps(t, dur, p):
+    """escada de patrimonio: degraus sobem um a um. p: kicker,t1,t2,steps=[(texto,t)]"""
+    c, d = bg(False); kick(d, p['kicker'], False); head(d, p['t1'], p['t2'], False)
+    n = len(p['steps']); base = 1060; sw = (CW - 112) / n
+    d.line((40, base, CW - 40, base), fill=(200, 198, 192), width=3)
+    for i, (txt, at) in enumerate(p['steps']):
+        a = ease(clamp((t - at + 0.2) / 0.5), 'back'); h = (150 + i * 170) * max(0, a)
+        x0 = 56 + i * sw; col = [(225, 223, 216), (190, 188, 180), YEL][min(i, 2)] if i < n - 1 else YEL
+        if h > 2: d.rectangle((x0 + 6, base - h, x0 + sw - 6, base), fill=col if i < n - 1 else YEL)
+        if a > 0.3:
+            d.text((x0 + 18, base - h - 20), f'{i + 1:02d}', font=F(MONO, 24), fill=RED, anchor='ls')
+            lines = txt.split('\n'); yy = base - h + 50
+            for ln in lines: d.text((x0 + 18, yy), ln, font=fitf(d, ln, 'InterDisplay-Black.otf', 36, sw - 36), fill=INK, anchor='ls'); yy += 42
+    # bonequinho/seta subindo
+    k = max([i for i, (_, at) in enumerate(p['steps']) if t >= at] or [-1])
+    if k >= 0:
+        x = 56 + k * sw + sw / 2; hh = 150 + k * 170; d.polygon([(x - 18, base - hh - 70), (x + 18, base - hh - 70), (x, base - hh - 40)], fill=RED)
+    if p.get('note'): note(d, p['note'], False)
+    return c
+
+def c_calendar(t, dur, p):
+    """meses de aluguel indo embora: grade 4x3 vira vermelho mes a mes"""
+    c, d = bg(); kick(d, p['kicker']); head(d, p['t1'], p['t2'])
+    M = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ']; gw, gh = (CW - 112 - 2 * 16) / 3, 118
+    q = clamp((t - 0.4) / max(0.5, dur - 1.4)) * 12
+    for i, m in enumerate(M):
+        r, col = divmod(i, 3); x = 56 + col * (gw + 16); y = 400 + r * (gh + 16); on = q > i
+        d.rounded_rectangle((x, y, x + gw, y + gh), 14, fill=RED if on else (34, 34, 38))
+        d.text((x + 18, y + 28), m, font=F(MONO, 24), fill=(255, 255, 255) if on else (120, 120, 120), anchor='lm')
+        if on: d.text((x + gw - 18, y + gh - 26), p.get('tag', 'ALUGUEL'), font=F(MONO, 18), fill=(255, 220, 210), anchor='rm')
+    d.text((56, 1000), p['foot'], font=fitf(d, p['foot'], SERIF, 50, CW - 100), fill=YEL)
+    if p.get('note'): note(d, p['note'])
+    return c
+
+def c_question(t, dur, p):
+    """pergunta errada riscada -> pergunta certa. p: kicker, wrong, right, t2(at)"""
+    c, d = bg(False); kick(d, p['kicker'], False)
+    f = F('InterDisplay-Black.otf', 58)
+    def wrap(txt, f, mw):
+        ws = txt.split(); ls = []; cur = ''
+        for w in ws:
+            if d.textlength((cur + ' ' + w).strip(), font=f) > mw: ls.append(cur); cur = w
+            else: cur = (cur + ' ' + w).strip()
+        return ls + [cur]
+    a = ease(clamp((t - 0.1) / 0.35)); y = 230
+    d.text((56, 190), 'NÃO É', font=F(MONO, 24), fill=GREY)
+    for ln in wrap(p['wrong'], f, CW - 120):
+        d.text((56, y + 20 * (1 - a)), ln, font=f, fill=(150, 150, 146)); w = d.textlength(ln, font=f)
+        s = ease(clamp((t - p['at'] + 0.6) / 0.4), 'io')
+        if s > 0: d.line((52, y + 36, 52 + (w + 8) * s, y + 36), fill=RED, width=8)
+        y += 72
+    b = ease(clamp((t - p['at']) / 0.4), 'out')
+    if b > 0:
+        y += 70; d.text((56, y), 'É', font=F(MONO, 24), fill=RED); y += 44; f2 = F('InterDisplay-Black.otf', 72)
+        for ln in wrap(p['right'], f2, CW - 120):
+            tw = d.textlength(ln, font=f2); d.rectangle((50, y + 4, 50 + (tw + 14) * b, y + 86), fill=YEL); d.text((56, y + 8 + 10 * (1 - b)), ln, font=f2, fill=INK); y += 96
+    if p.get('note'): note(d, p['note'], False)
+    return c
+
+def c_kinetic(t, dur, p):
+    """tipografia cinetica: linhas entram empilhadas no tempo da fala. p: lines=[(texto,t,estilo)] estilo: big|serif|hl"""
+    c, d = bg(); kick(d, p['kicker']); y = 260
+    for txt, at, st in p['lines']:
+        a = ease(clamp((t - at + 0.1) / 0.3), 'back')
+        if a <= 0: continue
+        if st == 'big': f = fitf(d, txt, 'InterDisplay-Black.otf', 150, CW - 100); col = (250, 250, 250)
+        elif st == 'serif': f = fitf(d, txt, SERIF, 92, CW - 100); col = YEL
+        else: f = fitf(d, txt, 'InterDisplay-Black.otf', 76, CW - 120); col = INK
+        hgt = f.size * 1.12; yy = y + int(40 * (1 - a))
+        if st == 'hl': tw = d.textlength(txt, font=f); d.rectangle((50, yy + 6, 50 + (tw + 16) * clamp(a), yy + hgt), fill=RED)
+        d.text((56, yy), txt, font=f, fill=col if st != 'hl' else (255, 255, 255)); y += hgt + 18
+    if p.get('note'): note(d, p['note'])
+    return c
+CARDS.update(list=c_list, steps=c_steps, calendar=c_calendar, question=c_question, kinetic=c_kinetic)
+
 # ================= montagem =================
 def wipe_line(im, x, y_mid):
     d = ImageDraw.Draw(im); d.line((x, 0, x, im.height), fill=(255, 255, 255), width=5)
@@ -356,7 +448,7 @@ def render(cfg, OUT):
             for (t0, *a), (t1, *b) in zip(ks, ks[1:]):
                 if t0 <= T <= t1:
                     u = (T - t0) / (t1 - t0) if t1 > t0 else 1; u = u * u * (3 - 2 * u); k = [x + (y - x) * u for x, y in zip(a, b)]; break
-        cx, cy, z = k; z = z * TZ[sum(1 for s_, _ in SEGS if T >= s_) % len(TZ)]; w, h = im.width / z, im.height / z
+        cx, cy, z = k; z = z * TZ[sum(1 for s_, _ in SEGS if T >= s_) % len(TZ)]; h = im.height / z; w = h * OS[0] / OS[1]
         x0 = min(max(cx * im.width - w / 2, 0), im.width - w); y0 = min(max(cy * im.height - h / 2, 0), im.height - h)
         return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize(OS, Image.BICUBIC)
     ZL = cfg.get('zoom', (1.0, 1.18)) if not TRACK else (1.0,)
@@ -534,7 +626,7 @@ def render(cfg, OUT):
     if os.environ.get('TEST'):
         ims = []
         for T in [float(x) for x in os.environ['TEST'].split(',')]:
-            DW, DH = (1080, 1920) if (TRACK or LAY != 'editorial') else (CW, CH)
+            DW, DH = cfg['land'] if cfg.get('land') else (1080, 1920) if (TRACK or LAY != 'editorial') else (CW, CH)
             raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(T), '-i', SRC, '-frames:v', '1', '-vf', f'scale={DW}:{DH}:force_original_aspect_ratio=increase,crop={DW}:{DH}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
             im = Image.frombytes('RGB', (DW, DH), raw)
             if TRACK: im = track_crop(im, T)
@@ -548,7 +640,7 @@ def render(cfg, OUT):
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', vidf], stdin=subprocess.PIPE)
     n = 0; QC = []; fr = None
     for s, e in SEGS:
-        DW, DH = (1080, 1920) if (TRACK or LAY != 'editorial') else (CW, CH)
+        DW, DH = cfg['land'] if cfg.get('land') else (1080, 1920) if (TRACK or LAY != 'editorial') else (CW, CH)
         dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(s), '-t', str(e - s + 0.2), '-i', SRC, '-vf', f'scale={DW}:{DH}:force_original_aspect_ratio=increase,crop={DW}:{DH},fps=30', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         last = None
         for k in range(round((e - s) * FPS)):

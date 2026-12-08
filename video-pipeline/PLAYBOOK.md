@@ -145,3 +145,10 @@ Nunca entregar uma leva com o mesmo esqueleto. `ed.render` tem 3 layouts (`layou
 - `full`: tela cheia, barras de progresso estilo stories, selo de capítulo, cards em tela cheia com wipe, pílula de CTA. Fechamento `dark`.
 - `pip`: explicador. O gráfico sobe em tela cheia, o rosto fica em bolha no canto, a linha do tempo é horizontal e a legenda vai palavra por palavra. Fechamento `lime`.
 Numa leva de 3 vídeos, usar os 3. Variar também a ordem e o tipo dos cards.
+
+## Cor: iPhone grava em HDR (desde 08/12/2026, após "eu tô verde")
+- Antes de editar, sempre rodar `ffprobe ... color_transfer`. Se der `arib-std-b67` (HLG) ou `smpte2084` (PQ), converter para SDR **antes** de qualquer render, senão a pele fica verde e lavada:
+  `zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0:peak=4,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=brightness=0.04:contrast=1.02:saturation=1.1`
+- Gerar o proxy SDR (`fps=30`, sem áudio) e usar `src=proxy`, `asrc=original`.
+- QA: comparar a média RGB da pele num crop do rosto. Verde > vermelho×0,9 indica cor errada.
+- Gravação horizontal 4K → vertical: `facetrack.py` (OpenCV) gera os keyframes de crop, e `cfg['land']=(2880,1620)`.

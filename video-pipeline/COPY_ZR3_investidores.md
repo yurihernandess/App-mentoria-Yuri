@@ -1,6 +1,6 @@
-# Campanha ZR3 · Investidores · Textos dos anúncios (Meta Ads)
+# Campanha Investidores · Textos dos anúncios (Meta Ads)
 
-Regra usada: só dados confirmados (material oficial ZR3 + site zr3.me via busca). Nenhum número de rentabilidade, valorização ou preço foi prometido.
+Regras usadas: só dados confirmados; nenhum número de rentabilidade, valorização ou preço; **sem citar a construtora** (o lead fica com a Hernandes).
 CTA do botão em todos: **Saiba mais** (formulário instantâneo ou WhatsApp).
 
 ---
@@ -10,7 +10,7 @@ CTA do botão em todos: **Saiba mais** (formulário instantâneo ou WhatsApp).
 **Texto principal**
 Alto padrão compacto no bairro Glória, a 2 minutos da BR-101.
 
-O Dualité, da ZR3 Empreendimentos, tem apartamentos de 1 suíte + 1 dormitório, de 50 a 62 m². São plantas inteligentes e integradas, com acabamentos que você escolhe e mais de 800 m² de lazer exclusivo.
+O Dualité tem apartamentos de 1 suíte + 1 dormitório, de 50 a 62 m². São plantas inteligentes e integradas, com acabamentos que você escolhe e mais de 800 m² de lazer exclusivo.
 
 Para quem investe, isso significa uma unidade compacta numa região de acesso rápido para quem trabalha e se desloca pela cidade.
 
@@ -19,7 +19,7 @@ Entrada parcelada direto com a construtora.
 👉 Toque em Saiba mais e receba plantas, valores e condições.
 
 **Título:** Dualité · 50 a 62 m² no Glória
-**Descrição:** Entrada parcelada direto com a ZR3
+**Descrição:** Entrada parcelada direto com a construtora
 
 ---
 
@@ -28,7 +28,7 @@ Entrada parcelada direto com a construtora.
 **Texto principal**
 Investidor experiente não pergunta só o preço do metro quadrado. Ele pergunta quem vai querer morar ali.
 
-Artus, da ZR3 Empreendimentos, no Anita Garibaldi:
+Artus, no Anita Garibaldi:
 • Torre única de 16 andares
 • 96 unidades, de 21,80 a 53,09 m²
 • Entrega prevista para março/2028
@@ -52,12 +52,11 @@ Checklist de quem compra para investir:
 ✅ Unidades de 21,80 a 53,09 m²
 ✅ Torre única com 96 unidades
 ✅ Entrega prevista: março/2028
-✅ Construtora: ZR3 Empreendimentos
 
 👉 Toque em Saiba mais e receba plantas e valores do Final 07.
 
 **Título:** Artus Final 07 · da obra ao decorado
-**Descrição:** Anita Garibaldi · ZR3 Empreendimentos
+**Descrição:** Anita Garibaldi · Joinville
 
 ---
 
@@ -66,10 +65,9 @@ Checklist de quem compra para investir:
 **Texto principal**
 Entrar antes do lançamento faz diferença para quem investe.
 
-Studio G8, da ZR3 Empreendimentos, no bairro América:
+Studio G8, no bairro América:
 • Studios de 21,18 a 21,62 m²
 • Pré-lançamento, com entrega prevista em 2029
-• ZR3: desde 2014, 10 empreendimentos entregues e 448 unidades vendidas em Joinville
 
 Um studio compacto, pensado metro a metro, para morar ou alugar.
 
@@ -80,12 +78,12 @@ Um studio compacto, pensado metro a metro, para morar ou alugar.
 
 ---
 
-## 5. Decorado ZR3 · Artus e Dualité (vídeo DART.mp4 · 35 s · cards que sobem + final escuro)
+## 5. Decorado · Artus e Dualité (vídeo DART.mp4 · 35 s · cards que sobem + final escuro)
 
 **Texto principal**
 Uma planta, dois endereços.
 
-O decorado da ZR3 mostra uma planta que existe em dois empreendimentos da construtora:
+O decorado mostra uma planta que existe em dois empreendimentos:
 • Artus, no Anita Garibaldi, com entrega prevista para março/2028
 • Dualité, no Glória, a 2 minutos da BR-101
 
@@ -95,7 +93,7 @@ No vídeo, você vê o mesmo ambiente em obra e decorado, no mesmo ângulo.
 
 👉 Toque em Saiba mais e receba plantas e valores dos dois empreendimentos.
 
-**Título:** Decorado ZR3 · uma planta, dois endereços
+**Título:** Uma planta, dois endereços
 **Descrição:** Artus (Anita Garibaldi) e Dualité (Glória)
 
 ---
@@ -108,5 +106,5 @@ No vídeo, você vê o mesmo ambiente em obra e decorado, no mesmo ângulo.
 | Estrutura | 1 conjunto por empreendimento (o público de studio G8 ≠ do Dualité) |
 | Público investidor | Joinville + 40 km, 30–60 anos; interesses: investimentos, mercado imobiliário, renda passiva, Airbnb, fundos imobiliários |
 | Perguntas do formulário | 1) Comprar para morar ou investir? 2) Entrada disponível (faixas) 3) Melhor horário |
-| Teste | Rodar os 4 por 3–4 dias, cortar os de CPL mais alto e escalar o vencedor |
+| Teste | Rodar os 5 por 3–4 dias, cortar os de CPL mais alto e escalar o vencedor |
 | Placements | Reels + Stories (vídeos 9:16; textos-chave dentro da área segura) |

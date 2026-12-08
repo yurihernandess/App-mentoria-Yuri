@@ -1,0 +1,343 @@
+"""Motor editorial (referencia '10 animacoes Claude'). Uso: ed.render(cfg, out)."""
+import os, sys, math, json, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+import engine as E
+from engine import fl, ease, W, H, FPS
+
+PAPER = (246, 245, 241); INK = (17, 17, 17); GREY = (140, 140, 136); RED = (214, 48, 39); YEL = (255, 233, 74); CARD = (14, 14, 16)
+BLUE = (28, 74, 190); CITY = (242, 241, 236)
+SERIF = '/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf'
+SERIFB = '/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf'
+MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf'
+MONOR = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf'
+CX0, CY0, CW, CH, RAD = 300, 400, 720, 1280, 44
+_fc = {}
+def F(path, s):
+    k = (path, s)
+    if k not in _fc: _fc[k] = ImageFont.truetype(path, s) if path.startswith('/') else fl(path, s)
+    return _fc[k]
+def clamp(x): return max(0.0, min(1.0, x))
+def fitf(d, s, path, size, maxw):
+    while size > 20 and d.textlength(s, font=F(path, size)) > maxw: size -= 2
+    return F(path, size)
+def star(d, x, y, r, col):
+    for k in range(4):
+        a = k * math.pi / 4; dx, dy = math.cos(a) * r, math.sin(a) * r
+        d.line((x - dx, y - dy, x + dx, y + dy), fill=col, width=max(3, r // 4))
+def dots(im):
+    d = ImageDraw.Draw(im)
+    for y in range(30, H, 36):
+        for x in range(18, W, 36): d.point((x, y), fill=(214, 213, 208))
+
+# ================= cards (720x1280) =================
+def bg(dark=True, col=None):
+    c = Image.new('RGBA', (CW, CH), (col or (CARD if dark else (252, 251, 248))) + (255,)); return c, ImageDraw.Draw(c)
+def kick(d, s, dark=True, y=70):
+    d.text((56, y), s, font=F(MONO, 22), fill=(150, 150, 150) if dark else GREY); d.line((56, y + 40, 116, y + 40), fill=RED, width=4)
+def head(d, a, b, dark=True, y=190, size=62):
+    d.text((56, y), a, font=fitf(d, a, 'InterDisplay-Black.otf', size, CW - 100), fill=(245, 245, 245) if dark else INK)
+    d.text((56, y + 72), b, font=fitf(d, b, SERIF, size - 6, CW - 100), fill=RED)
+def note(d, s, dark=True): d.text((56, 1225), s, font=fitf(d, s, MONOR, 18, CW - 100), fill=(120, 120, 120) if dark else GREY)
+_img = {}
+def photo(path, w, h):
+    k = (path, w, h)
+    if k not in _img: _img[k] = ImageOps.fit(Image.open(path).convert('RGB'), (w, h), Image.LANCZOS).convert('RGBA')
+    return _img[k]
+def rmask(w, h, r):
+    m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255); return m
+
+def c_num(t, dur, p):
+    """contador grande: kicker, pre, value(int|str), prefix, suffix, accent, note"""
+    c, d = bg(); kick(d, p['kicker']); d.text((56, 220), p['pre'], font=fitf(d, p['pre'], 'Inter-Bold.otf', 44, CW - 100), fill=(220, 220, 220))
+    v = p['value']
+    if isinstance(v, int):
+        q = ease(clamp((t - 0.1) / 1.1)); n = round(v * q); s = f"{n:,}".replace(',', '.')
+    else: s = v
+    s = p.get('prefix', '') + s; f = fitf(d, s + p.get('suffix', ''), 'InterDisplay-Black.otf', 260, CW - 90)
+    d.text((48, 560), s, font=f, fill=(250, 250, 250), anchor='ls'); nw = d.textlength(s, font=f)
+    if p.get('suffix'): d.text((48 + nw + 8, 560), p['suffix'], font=F('InterDisplay-Black.otf', int(f.size * 0.42)), fill=(250, 250, 250), anchor='ls')
+    d.line((56, 600, 56 + 600 * ease(clamp((t - 0.3) / 0.8)), 600), fill=RED, width=8)
+    a = ease(clamp((t - 0.7) / 0.4))
+    if a > 0:
+        y = 700
+        for line in p['accent'].split('\n'):
+            d.text((56, y + 20 * (1 - a)), line, font=fitf(d, line, SERIF, 58, CW - 100), fill=RED); y += 70
+    note(d, p['note']); return c
+
+def c_quote(t, dur, p):
+    c, d = bg(False); kick(d, p['kicker'], False)
+    d.text((40, 330), '“', font=F(SERIFB, 260), fill=RED)
+    words = p['text'].split(); lines = []; cur = ''
+    f = F(SERIFB, 76)
+    for w in words:
+        if d.textlength((cur + ' ' + w).strip(), font=f) > CW - 120: lines.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    lines.append(cur); n = len(words); shown = int(clamp((t - 0.2) / 1.4) * n + 0.999); k = 0; y = 480
+    for ln in lines:
+        ws = ln.split(); vis = ' '.join(ws[:max(0, shown - k)]); k += len(ws)
+        d.text((60, y), vis, font=f, fill=INK); y += 96
+    a = ease(clamp((t - 1.8) / 0.4))
+    if a > 0: d.rectangle((56, y + 40, 56 + 420 * a, y + 100), fill=YEL); d.text((70, y + 70), p['who'], font=F('Inter-Bold.otf', 34), fill=INK, anchor='lm')
+    return c
+
+def c_compare(t, dur, p):
+    """COMPRAR vs ALUGAR da referencia: duas colunas + linhas ilustrativas"""
+    c = Image.new('RGBA', (CW, CH), CARD + (255,)); g = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.ellipse((-200, 900, CW + 200, 1700), fill=(190, 80, 20, 120)); c.alpha_composite(g.filter(ImageFilter.GaussianBlur(120))); d = ImageDraw.Draw(c)
+    kick(d, p['kicker'])
+    L, R = p['left'], p['right']
+    for i, (col, x) in enumerate([(L, 56), (R, CW / 2 + 20)]):
+        a = ease(clamp((t - 0.1 - i * 0.2) / 0.35))
+        d.text((x, 200), col['name'], font=fitf(d, col['name'], 'InterDisplay-Black.otf', 52, CW / 2 - 80), fill=(255, 255, 255, int(255 * a)))
+        d.line((x, 270, x + (CW / 2 - 90) * a, 270), fill=(255, 255, 255) if i == 0 else RED, width=4)
+        for j, (k, v) in enumerate(col['rows']):
+            b = ease(clamp((t - 0.5 - j * 0.25 - i * 0.12) / 0.3)); y = 310 + j * 110
+            if b <= 0: continue
+            d.text((x, y), k, font=F(MONOR, 20), fill=(150, 150, 150))
+            d.text((x, y + 30), v, font=fitf(d, v, 'Inter-Bold.otf', 38, CW / 2 - 80), fill=(250, 250, 250) if i == 0 else (255, 120, 100))
+    # grafico ilustrativo
+    x0, y0, x1, y1 = 70, 760, CW - 70, 1080; d.line((x0, y1, x1, y1), fill=(90, 90, 90), width=2)
+    q = ease(clamp((t - 0.9) / 1.4), 'io'); pts1 = []; pts2 = []
+    for i in range(41):
+        u = i / 40
+        if u > q: break
+        x = x0 + (x1 - x0) * u; pts1.append((x, y0 + 200)); pts2.append((x, y0 + 200 - 170 * u ** 1.6))
+    if len(pts1) > 1:
+        d.line(pts1, fill=(240, 240, 240), width=6); d.line(pts2, fill=RED, width=6)
+        d.text((pts1[-1][0] - 4, pts1[-1][1] + 30), L['tag'], font=F(MONO, 20), fill=(230, 230, 230), anchor='rm')
+        d.text((pts2[-1][0] - 4, pts2[-1][1] - 26), R['tag'], font=F(MONO, 20), fill=(255, 120, 100), anchor='rm')
+    note(d, p['note']); return c
+
+# ---- isometrico ----
+CO, SI = math.cos(math.pi / 6), math.sin(math.pi / 6)
+def iso(cx, cy, s, x, y, z): return (cx + (x - y) * CO * s, cy + (x + y) * SI * s - z * s)
+def box(d, cx, cy, s, x, y, w, l, h, top, left, right, outline=None):
+    P = lambda a, b, c: iso(cx, cy, s, a, b, c)
+    d.polygon([P(x, y + l, 0), P(x + w, y + l, 0), P(x + w, y + l, h), P(x, y + l, h)], fill=left, outline=outline)
+    d.polygon([P(x + w, y, 0), P(x + w, y + l, 0), P(x + w, y + l, h), P(x + w, y, h)], fill=right, outline=outline)
+    d.polygon([P(x, y, h), P(x + w, y, h), P(x + w, y + l, h), P(x, y + l, h)], fill=top, outline=outline)
+
+def c_city(t, dur, p):
+    c, d = bg(False, CITY); kick(d, p['kicker'], False); head(d, p['t1'], p['t2'], False)
+    cx, cy, s = CW / 2, 500, 44; import random; rnd = random.Random(7)
+    blocks = []
+    for gx in range(6):
+        for gy in range(6):
+            blocks.append((gx * 1.6, gy * 1.6, 0.4 + rnd.random() * 1.8, (gx, gy) == (3, 2)))
+    blocks.sort(key=lambda b: b[0] + b[1])
+    for i, (x, y, h, hero) in enumerate(blocks):
+        q = ease(clamp((t - 0.05 * ((x + y) / 1.6)) / 0.5), 'out')
+        hh = (3.6 if hero else h) * (q if not hero else ease(clamp((t - 0.7) / 0.6), 'back'))
+        if hh <= 0.02: continue
+        if hero: box(d, cx, cy, s, x, y, 1.1, 1.1, hh, (255, 214, 0), (226, 180, 0), (200, 150, 0))
+        else: box(d, cx, cy, s, x, y, 1.1, 1.1, hh, (255, 255, 255), (226, 226, 222), (206, 206, 202))
+    b = ease(clamp((t - 1.2) / 0.4), 'back')
+    if b > 0:
+        px, py = iso(cx, cy, s, 3 * 1.6 + 0.55, 2 * 1.6 + 0.55, 3.6)
+        py -= 30 + 30 * b
+        d.ellipse((px - 22, py - 22, px + 22, py + 22), fill=RED); d.polygon([(px - 14, py + 12), (px + 14, py + 12), (px, py + 44)], fill=RED); d.ellipse((px - 8, py - 8, px + 8, py + 8), fill=(255, 255, 255))
+    a = ease(clamp((t - 1.5) / 0.4))
+    if a > 0:
+        d.rounded_rectangle((56, 900, CW - 56, 1030), 18, fill=(17, 17, 17)); d.text((84, 942), p['tag1'], font=F('Inter-Bold.otf', 36), fill=(255, 255, 255), anchor='lm')
+        d.text((84, 992), p['tag2'], font=F(MONOR, 22), fill=(180, 180, 180), anchor='lm')
+    note(d, 'REPRESENTAÇÃO ESQUEMÁTICA · SEM ESCALA', False); return c
+
+def c_exploded(t, dur, p):
+    c, d = bg(); kick(d, p['kicker']); head(d, p['t1'], p['t2'])
+    cx, cy, s = CW / 2 - 70, 700, 62; q = ease(clamp((t - 0.4) / 1.2), 'io'); fl_ = p['floors']
+    order = list(enumerate(fl_))
+    for i, (name, area) in order:  # base primeiro (desenho de tras pra frente: base fica embaixo)
+        z = i * (0.45 + 2.3 * q); top = (78, 78, 84) if i != len(fl_) - 1 else (92, 92, 100)
+        P = lambda a, b, cc: iso(cx, cy + 150, s, a, b, cc + z)
+        d.polygon([P(0, 3, 0), P(4, 3, 0), P(4, 3, 0.4), P(0, 3, 0.4)], fill=(36, 36, 40))
+        d.polygon([P(4, 0, 0), P(4, 3, 0), P(4, 3, 0.4), P(4, 0, 0.4)], fill=(50, 50, 56))
+        d.polygon([P(0, 0, 0.4), P(4, 0, 0.4), P(4, 3, 0.4), P(0, 3, 0.4)], fill=top, outline=(140, 140, 146))
+        for (a1, b1, a2, b2) in p['walls'][i]:
+            d.line([P(a1, b1, 0.4), P(a2, b2, 0.4)], fill=RED, width=4)
+        a = ease(clamp((t - 0.9 - i * 0.2) / 0.35))
+        if a > 0:
+            lx, ly = P(4, 1.5, 0.4); lx += 40
+            d.line((lx - 30, ly, lx + 10, ly), fill=(200, 200, 200), width=2)
+            d.text((lx + 18, ly - 18), name, font=F('Inter-Bold.otf', 32), fill=(255, 255, 255, int(255 * a)), anchor='lm')
+            d.text((lx + 18, ly + 18), area, font=F(MONO, 26), fill=(255, 120, 100, int(255 * a)), anchor='lm')
+    note(d, p['note']); return c
+
+_bp = {}
+def blueprint(path, box_):
+    if path not in _bp:
+        im = Image.open(path).convert('L'); w, h = im.size; im = im.crop((int(w * box_[0]), int(h * box_[1]), int(w * box_[2]), int(h * box_[3])))
+        im.thumbnail((CW - 120, 640), Image.LANCZOS); a = im.point(lambda v: max(0, min(255, int((170 - v) * 3.2))))
+        lay = Image.new('RGBA', im.size, (255, 255, 255, 0)); lay.putalpha(a); _bp[path] = lay
+    return _bp[path]
+def c_blueprint(t, dur, p):
+    c, d = bg(False, BLUE);
+    for x in range(0, CW, 40): d.line((x, 0, x, CH), fill=(44, 92, 205))
+    for y in range(0, CH, 40): d.line((0, y, CW, y), fill=(44, 92, 205))
+    d.text((56, 70), p['kicker'], font=F(MONO, 22), fill=(200, 215, 255)); d.line((56, 110, 116, 110), fill=(255, 255, 255), width=4)
+    d.text((56, 150), p['t1'], font=F('InterDisplay-Black.otf', 66), fill=(255, 255, 255))
+    d.text((56, 232), p['t2'], font=F(SERIF, 54), fill=(255, 230, 120))
+    bp = blueprint(p['img'], p['crop']); q = ease(clamp((t - 0.2) / 1.4), 'io')
+    x, y = (CW - bp.width) // 2, 330; cut = bp.crop((0, 0, bp.width, max(1, int(bp.height * q))))
+    c.alpha_composite(cut, (x, y)); d = ImageDraw.Draw(c)
+    if q < 1: yy = y + bp.height * q; d.line((x - 20, yy, x + bp.width + 20, yy), fill=(255, 230, 120), width=3)
+    a = ease(clamp((t - 1.5) / 0.4))
+    if a > 0:
+        d.rounded_rectangle((56, 990, CW - 56, 1066), 14, fill=(255, 255, 255)); d.text((84, 1028), p['tag'], font=fitf(d, p['tag'], 'Inter-Bold.otf', 34, CW - 170), fill=BLUE, anchor='lm')
+    d.text((56, 1225), p['note'], font=F(MONOR, 18), fill=(200, 215, 255)); return c
+
+def c_slider(t, dur, p):
+    """antes/depois: 'Mesma sala. Duas versões.'"""
+    c, d = bg(False); A = photo(p['a'], CW, CH); B = photo(p['b'], CW, CH); c.alpha_composite(A)
+    q = ease(clamp((t - 0.5) / 1.6), 'io'); x = int(CW * (1 - q))
+    if x < CW: c.alpha_composite(B.crop((x, 0, CW, CH)), (x, 0))
+    sh = Image.new('RGBA', (CW, 420), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    for i in range(420): sd.line((0, i, CW, i), fill=(0, 0, 0, int(170 * (1 - i / 420))))
+    c.alpha_composite(sh); d = ImageDraw.Draw(c)
+    d.text((56, 70), p['kicker'], font=F(MONO, 22), fill=(230, 230, 230)); d.line((56, 110, 116, 110), fill=RED, width=4)
+    d.text((56, 150), p['t1'], font=F('InterDisplay-Black.otf', 66), fill=(255, 255, 255)); d.text((56, 228), p['t2'], font=F(SERIF, 58), fill=(255, 230, 120))
+    if 0 < q < 1 or q >= 1:
+        xx = max(4, min(CW - 4, x)); d.line((xx, 0, xx, CH), fill=(255, 255, 255), width=5)
+        d.ellipse((xx - 30, CH / 2 - 30, xx + 30, CH / 2 + 30), fill=(255, 255, 255)); d.text((xx, CH / 2), '‹ ›', font=F('Inter-Bold.otf', 30), fill=INK, anchor='mm')
+    for s, xx, al in [(p['la'], 40, 'la'), (p['lb'], CW - 40, 'ra')]:
+        f = F(MONO, 22); tw = d.textlength(s, font=f); x0 = xx if al == 'la' else xx - tw - 24
+        d.rounded_rectangle((x0, 1110, x0 + tw + 24, 1150), 8, fill=(255, 255, 255)); d.text((x0 + 12, 1130), s, font=f, fill=INK, anchor='lm')
+    d.text((56, 1225), 'IMAGENS ILUSTRATIVAS', font=F(MONOR, 18), fill=(230, 230, 230)); return c
+
+def c_reveal(t, dur, p):
+    """'A casa em cinco imagens.'"""
+    c, d = bg(); kick(d, p['kicker']); head(d, p['t1'], p['t2'])
+    slots = [(56, 350, CW - 56, 610), (56, 626, CW / 2 - 8, 826), (CW / 2 + 8, 626, CW - 56, 826), (56, 842, CW / 2 - 8, 1042), (CW / 2 + 8, 842, CW - 56, 1042)]
+    for i, ((x0, y0, x1, y1), (path, lab)) in enumerate(zip(slots, p['imgs'])):
+        a = ease(clamp((t - 0.25 - i * 0.32) / 0.35), 'out'); w, h = int(x1 - x0), int(y1 - y0)
+        d.rounded_rectangle((x0, y0, x1, y1), 16, outline=(60, 60, 64), width=2)
+        if a <= 0: continue
+        ph = photo(path, w, h).copy(); ph.putalpha(Image.eval(rmask(w, h, 16), lambda v: int(v * a)))
+        c.alpha_composite(ph, (int(x0), int(y0 + 20 * (1 - a)))); d = ImageDraw.Draw(c)
+        f = F(MONO, 18); tw = d.textlength(lab, font=f)
+        d.rounded_rectangle((x0 + 12, y1 - 44, x0 + 28 + tw, y1 - 12), 6, fill=(0, 0, 0, 180)); d.text((x0 + 20, y1 - 28), lab, font=f, fill=(255, 255, 255), anchor='lm')
+    note(d, 'IMAGENS ILUSTRATIVAS'); return c
+
+CARDS = dict(num=c_num, quote=c_quote, compare=c_compare, city=c_city, exploded=c_exploded, blueprint=c_blueprint, slider=c_slider, reveal=c_reveal)
+
+# ================= montagem =================
+def render(cfg, OUT):
+    SRC = cfg['src']; SEGS = [(round(a * FPS) / FPS, round(a * FPS) / FPS + round((b - a) * FPS) / FPS) for a, b in cfg['segs']]
+    FIX = cfg.get('fix', {})
+    words = []
+    for a, b, w in cfg['words']:
+        if not any(s - 0.2 <= a < e for s, e in SEGS): continue
+        w2 = FIX.get(w.strip(',.?!'), w.strip(',.?!'))
+        if w2: words.append((a, b, w2))
+    groups = []; cur = []
+    for w in words:
+        cur.append(w)
+        if len(cur) == 3 or w[2].lower() in cfg.get('breaks', ()): groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    items, sect, cards = cfg['items'], cfg['sect'], cfg['cards']
+    base = Image.new('RGBA', (W, H), PAPER + (255,)); dots(base); d = ImageDraw.Draw(base)
+    d.text((60, 52), cfg.get('brandline', 'HERNANDES · JOINVILLE'), font=F(MONOR, 20), fill=GREY)
+    d.text((W - 60, 52), '@imobiliariahernandes', font=F(MONOR, 20), fill=GREY, anchor='ra')
+    d.text((W / 2, 175), cfg['title'], font=fitf(d, cfg['title'], 'InterDisplay-Black.otf', 104, W - 100), fill=INK, anchor='ms')
+    f = fitf(d, cfg['accent'], SERIF, 58, W - 160); tw = d.textlength(cfg['accent'], font=f)
+    d.text((W / 2 - 22, 250), cfg['accent'], font=f, fill=RED, anchor='ms'); star(d, W / 2 + tw / 2 + 6, 232, 15, RED)
+    d.text((W / 2, 300), cfg['sub'], font=F('Inter-Medium.otf', 28), fill=GREY, anchor='ms')
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((CX0 + 6, CY0 + 18, CX0 + CW + 6, CY0 + CH + 18), RAD, fill=(0, 0, 0, 60)); base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+    MASK = rmask(CW, CH, RAD)
+    def index(fr, T):
+        d = ImageDraw.Draw(fr); act = max([i for i, s in enumerate(sect) if T >= s - 0.01] or [-1])
+        for i, (n, name) in enumerate(items):
+            y = CY0 + 30 + i * 62
+            if i == act:
+                f = F('Inter-Bold.otf', 27); tw = d.textlength(name, font=f); p = ease(clamp((T - sect[i]) / 0.35)); d.rectangle((50, y - 22, 50 + (96 + tw) * p, y + 22), fill=YEL)
+            d.text((60, y), n, font=F(MONO, 26), fill=INK if i <= act else (190, 190, 186), anchor='lm')
+            if i <= act: d.text((104, y), name, font=F('Inter-Bold.otf' if i == act else 'Inter-Medium.otf', 27), fill=INK if i == act else (95, 95, 92), anchor='lm')
+    def bottom(fr):
+        d = ImageDraw.Draw(fr); y = 1765; a, k = cfg['cta'][0], cfg['cta'][1]; f = F('InterDisplay-Black.otf', 44)
+        wa, wk = d.textlength(a, font=f), d.textlength(k, font=F(SERIFB, 50)); x = W / 2 - (wa + wk) / 2
+        d.text((x, y), a, font=f, fill=INK, anchor='ls'); d.rectangle((x + wa - 6, y - 40, x + wa + wk + 6, y + 10), fill=YEL); d.text((x + wa, y), k, font=F(SERIFB, 50), fill=RED, anchor='ls')
+        d.text((W / 2, y + 48), cfg['cta'][2], font=F('Inter-Medium.otf', 24), fill=GREY, anchor='ms')
+    def captions(fr, T):
+        g = next((g for g in groups if g[0][0] - 0.05 <= T < g[-1][1] + 0.1), None)
+        if not g: return
+        d = ImageDraw.Draw(fr); f = F('InterDisplay-Black.otf', 58); ws = [w[2].upper() for w in g]
+        wd = [d.textlength(w, font=f) for w in ws]; sp = 18; tot = sum(wd) + sp * (len(ws) - 1)
+        if tot > CW - 60: f = F('InterDisplay-Black.otf', 44); wd = [d.textlength(w, font=f) for w in ws]; tot = sum(wd) + sp * (len(ws) - 1)
+        x = CX0 + CW / 2 - tot / 2; y = CY0 + CH - 150
+        for (a, b, _), w, ww in zip(g, ws, wd):
+            on = a - 0.05 <= T
+            if on and T < b + 0.1: d.rounded_rectangle((x - 10, y - 40, x + ww + 10, y + 34), 10, fill=YEL); d.text((x, y), w, font=f, fill=INK, anchor='lm')
+            else: d.text((x, y), w, font=f, fill=(255, 255, 255) if on else (230, 230, 230), anchor='lm', stroke_width=5, stroke_fill=(0, 0, 0))
+            x += ww + sp
+    def zoom_at(T): return [1.0, 1.18][sum(1 for s, _ in SEGS if T >= s) % 2]
+    def frame(vid, T):
+        fr = base.copy(); index(fr, T); z = zoom_at(T)
+        if z > 1: cw, ch = CW / z, CH / z; cx, cy = CW / 2, CH * cfg.get('face_y', 0.36); vid = vid.crop((cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)).resize((CW, CH), Image.BICUBIC)
+        inner = vid.convert('RGBA'); sc = 1.0
+        for a, b, k, p in cards:
+            if a <= T < b:
+                ci = CARDS[k](T - a, b - a, p); al = min(clamp((T - a) / 0.18), clamp((b - T) / 0.18))
+                ci.putalpha(Image.eval(ci.getchannel('A'), lambda v: int(v * al))); inner.alpha_composite(ci)
+                if T < a + 0.3: sc = 0.965 + 0.035 * ease((T - a) / 0.3)
+        if sc < 1: small = inner.resize((int(CW * sc), int(CH * sc)), Image.BICUBIC); inner = Image.new('RGBA', (CW, CH), PAPER + (255,)); inner.paste(small, ((CW - small.width) // 2, (CH - small.height) // 2))
+        lay = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); lay.paste(inner, (0, 0), MASK); fr.alpha_composite(lay, (CX0, CY0)); captions(fr, T); bottom(fr)
+        return fr
+    def end_frames(dur):
+        th_ = []
+        for k, p, t in cfg['end_thumbs']:
+            im = CARDS[k](t, t, p).resize((300, 533), Image.LANCZOS); l = Image.new('RGBA', (300, 533), (0, 0, 0, 0)); l.paste(im, (0, 0), rmask(300, 533, 22)); th_.append(l)
+        bgi = Image.new('RGBA', (W, H), PAPER + (255,)); dots(bgi); out = []
+        LG = Image.open(E.ROOT + '/brand/logo_full.png').convert('RGBA'); LG.thumbnail((440, 330), Image.LANCZOS)
+        for i in range(int(dur * FPS)):
+            t = i / FPS; fr = bgi.copy(); d = ImageDraw.Draw(fr)
+            for k, l in enumerate(th_):
+                a = ease(clamp((t - k * 0.12) / 0.4), 'out')
+                if a > 0: ll = l.copy(); ll.putalpha(Image.eval(ll.getchannel('A'), lambda v: int(v * a))); fr.alpha_composite(ll, (60 + k * 330, int(230 + 60 * (1 - a))))
+            a = ease(clamp((t - 0.45) / 0.4))
+            if a > 0:
+                s1, s2 = cfg['end_cta']; f = F('InterDisplay-Black.otf', 84); fb = F(SERIFB, 92); w1, w2 = d.textlength(s1, font=f), d.textlength(s2, font=fb); x = W / 2 - (w1 + w2) / 2; y = 990
+                d.text((x, y), s1, font=f, fill=INK, anchor='ls'); d.rectangle((x + w1 - 8, y - 78, x + w1 + (w2 + 16) * a - 8, y + 16), fill=YEL); d.text((x + w1, y), s2, font=fb, fill=RED, anchor='ls')
+                d.text((W / 2, y + 76), cfg['end_sub'], font=F('Inter-Medium.otf', 34), fill=(80, 80, 78), anchor='ms')
+            b = ease(clamp((t - 0.9) / 0.4))
+            if b > 0:
+                lg = LG.copy(); lg.putalpha(Image.eval(lg.getchannel('A'), lambda v: int(v * b))); fr.alpha_composite(lg, ((W - lg.width) // 2, 1200))
+                d.text((W / 2, 1610), 'WhatsApp (47) 92001-5396 · @imobiliariahernandes', font=F('Inter-SemiBold.otf', 30), fill=INK, anchor='ms')
+                d.text((W / 2, 1660), 'Hernandes Negócios Imobiliários · CRECI 11540J', font=F(MONOR, 22), fill=GREY, anchor='ms')
+                for j, ln in enumerate(cfg['legal'].split('\n')): d.text((W / 2, 1710 + j * 32), ln, font=F('Inter-Regular.otf', 22), fill=GREY, anchor='ms')
+            out.append(fr)
+        return out
+    if os.environ.get('TEST'):
+        ims = []
+        for T in [float(x) for x in os.environ['TEST'].split(',')]:
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(T), '-i', SRC, '-frames:v', '1', '-vf', f'scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+            ims.append(frame(Image.frombytes('RGB', (CW, CH), raw), T).convert('RGB').resize((432, 768)))
+        ims.append(end_frames(3.0)[85].convert('RGB').resize((432, 768)))
+        s = Image.new('RGB', (432 * len(ims), 768))
+        for i, im in enumerate(ims): s.paste(im, (i * 432, 0))
+        s.save(OUT + '.test.jpg'); return
+    vidf = OUT + '.v.mp4'
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', vidf], stdin=subprocess.PIPE)
+    n = 0; QC = []
+    for s, e in SEGS:
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(s), '-t', str(e - s + 0.2), '-i', SRC, '-vf', f'scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH},fps=30', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        last = None
+        for k in range(round((e - s) * FPS)):
+            raw = dec.stdout.read(CW * CH * 3)
+            if len(raw) < CW * CH * 3: raw = last
+            last = raw; fr = frame(Image.frombytes('RGB', (CW, CH), raw), s + k / FPS)
+            if n % int(FPS * 2) == 0: QC.append(fr.convert('RGB').resize((216, 384)))
+            enc.stdin.write(fr.convert('RGB').tobytes()); n += 1
+        dec.kill()
+    for fr in end_frames(cfg.get('end', 3.6)):
+        if n % int(FPS * 2) == 0: QC.append(fr.convert('RGB').resize((216, 384)))
+        enc.stdin.write(fr.convert('RGB').tobytes()); n += 1
+    enc.stdin.close(); enc.wait(); total = n / FPS
+    cols = 12; rows = math.ceil(len(QC) / cols); sheet = Image.new('RGB', (216 * cols, 384 * rows), 'white')
+    for i, q in enumerate(QC): sheet.paste(q, ((i % cols) * 216, (i // cols) * 384))
+    sheet.save(OUT + '.qc.jpg')
+    ASRC = cfg.get('asrc', SRC)
+    parts = ''.join(f"[1:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e - s - 0.03}:d=0.03[a{i}];" for i, (s, e) in enumerate(SEGS))
+    cat = ''.join(f'[a{i}]' for i in range(len(SEGS))) + f'concat=n={len(SEGS)}:v=0:a=1[c];'
+    flt = parts + cat + f"[c]highpass=f=85,lowpass=f=12000,afftdn=nf=-28,equalizer=f=200:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=3,acompressor=ratio=4:threshold=-24dB:attack=5:release=80:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.95,apad=whole_dur={total}[out]"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vidf, '-i', ASRC, '-filter_complex', flt, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', str(total), '-movflags', '+faststart', OUT], check=True)
+    os.remove(vidf); print(OUT, 'total', round(total, 2))

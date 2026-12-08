@@ -95,3 +95,20 @@ Referência enviada pelo Yuri em 08/12/2026. Use em vídeos de "explicar um conc
 - Comparação contada pelo corretor é identificada como tal ("COMPARAÇÃO CONTADA PELO YURI").
 - Planta desenhada leva "PLANTA ILUSTRATIVA".
 - Cada palavra do CTA precisa de um gatilho criado no Kommo antes de postar.
+
+**Biblioteca de cards (`video-pipeline/ed.py`, criada em 08/12/2026 para os anúncios do Costa Park).** Cada card é uma função e pode ser reaproveitado em qualquer vídeo:
+- `num`: contador gigante (20→10, 63 m², R$ 6 mil, "6 a 10%").
+- `quote`: a objeção do cliente entre aspas, digitada palavra por palavra, com resposta em marca-texto ("Será mesmo?").
+- `compare`: duas colunas, como em "COMPRAR × ALUGAR" (ex.: MCMV × bancos), com linhas ilustrativas e brilho laranja no rodapé.
+- `city`: cidade 3D branca isométrica, prédios subindo, o empreendimento em amarelo e um pin vermelho.
+- `exploded`: vista explodida, com as lajes das plantas se separando e a metragem ao lado.
+- `blueprint`: planta real convertida em traço branco sobre azul e revelada de cima para baixo.
+- `slider`: antes/depois com barra arrastando (ex.: piscina de dia × de noite).
+- `reveal`: "o clube em cinco imagens", grade que vai se preenchendo.
+
+Ainda não usados: o mapa 3D com trajeto e o mapa do Brasil com contador.
+
+**Regras extras:**
+- Anúncio pago usa o CTA "Toque em «Saiba mais»", porque anúncio não tem comentário.
+- Post orgânico usa "Comente «PALAVRA»".
+- Deixe a faixa das legendas (y 1090 a 1170 dentro do card) livre de conteúdo do card.

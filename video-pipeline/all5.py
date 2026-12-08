@@ -55,7 +55,7 @@ else:
                           'taxas', 'forma', 'hernandes', 'club', 'família', 'quartos', 'imóveis', 'região', 'mão', 'você', 'constant'))
     REVEAL = dict(kicker='COSTA PARK · ÁREAS COMUNS', t1='O home club em', t2='cinco imagens.', imgs=[(J('piscina_diurna'), 'PISCINA AQUECIDA'), (J('academia'), 'ACADEMIA'),
                   (J('salao_festas'), 'SALÃO DE FESTAS'), (J('gourmet_piscina'), 'ESPAÇO GOURMET'), (J('brinquedoteca'), 'BRINQUEDOTECA')])
-    CITY = dict(kicker=LOC, t1='Um home club', t2='no Costa e Silva.', badge='Costa Park',
+    CITY = dict(kicker=LOC, t1='Um home club', t2='no Costa e Silva.', badge='Costa Park', photo='costapark/inovar/fachada_d.jpg', pcrop=(0.19, 0.06, 0.80, 0.93),
                 stats=[('33 a 63 m²', 'Área privativa'), ('3', 'Tipos de planta'), ('MCMV', 'Financiamento')])
     SLIDER = dict(a=J('piscina_diurna'), b=J('piscina_noturna'), kicker='PISCINA AQUECIDA · COSTA PARK', t1='Mesma piscina.', t2='De dia e de noite.', la='DIA', lb='NOITE')
     WALLS = [[(1.6, 0, 1.6, 3), (1.6, 1.8, 4, 1.8)], [(1.4, 0, 1.4, 3), (2.6, 0, 2.6, 1.6), (0, 1.6, 4, 1.6)], [(1.3, 0, 1.3, 3), (2.7, 0, 2.7, 3), (0, 1.5, 4, 1.5)]]

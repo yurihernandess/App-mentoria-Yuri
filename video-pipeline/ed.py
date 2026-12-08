@@ -130,9 +130,25 @@ def c_city(t, dur, p):
         q = ease(clamp((t - 0.05 * ((x + y) / 1.6)) / 0.5), 'out')
         hh = (3.6 if hero else h) * (q if not hero else ease(clamp((t - 0.7) / 0.6), 'back'))
         if hh <= 0.02: continue
+        if hero and p.get('photo'): continue
         if hero: box(d, cx, cy, s, x, y, 1.1, 1.1, hh, (255, 214, 0), (226, 180, 0), (200, 150, 0))
         else: box(d, cx, cy, s, x, y, 1.1, 1.1, hh, (255, 255, 255), (226, 226, 222), (206, 206, 202))
-    b = ease(clamp((t - 1.2) / 0.4), 'back')
+    if p.get('photo'):  # predio real subindo do chao
+        fw, fh, fb = 340, 520, 870; q = ease(clamp((t - 0.55) / 1.0), 'io')
+        im = plan_img(p['photo'], p.get('pcrop', (0, 0, 1, 1)), 2000, 2000); im = ImageOps.fit(im.convert('RGB'), (fw, fh), Image.LANCZOS).convert('RGBA')
+        hh = int(fh * q)
+        if hh > 2:
+            sh = Image.new('RGBA', (fw + 60, fh + 60), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((30, 30 + fh - hh, fw + 30, fh + 30), 18, fill=(0, 0, 0, 90))
+            c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)), (int(cx - fw / 2 - 30), fb - fh - 18))
+            m = rmask(fw, fh, 18); cut = im.crop((0, fh - hh, fw, fh)); mm = m.crop((0, 0, fw, hh)); lay = Image.new('RGBA', (fw, hh), (0, 0, 0, 0)); lay.paste(cut, (0, 0), mm)
+            c.alpha_composite(lay, (int(cx - fw / 2), fb - hh)); d = ImageDraw.Draw(c)
+            d.rounded_rectangle((cx - fw / 2 - 5, fb - hh - 5, cx + fw / 2 + 5, fb + 5), 22, outline=(255, 214, 0), width=6)
+            if q < 1: d.line((cx - fw / 2 - 30, fb - hh, cx + fw / 2 + 30, fb - hh), fill=(255, 214, 0), width=4)
+        b = ease(clamp((t - 1.5) / 0.4), 'back')
+        if b > 0 and p.get('badge'):
+            f = F('InterDisplay-Black.otf', 34); tw = d.textlength(p['badge'], font=f); y0 = fb - 70
+            d.rounded_rectangle((cx - tw / 2 - 20, y0, cx + tw / 2 + 20, y0 + 52), 26, fill=(255, 214, 0)); d.text((cx, y0 + 27), p['badge'], font=f, fill=INK, anchor='mm')
+    b = ease(clamp((t - 1.2) / 0.4), 'back') if not p.get('photo') else 0
     if b > 0:
         px, py = iso(cx, cy, s, 3 * 1.6 + 0.55, 2 * 1.6 + 0.55, 3.6)
         py -= 30 + 30 * b
@@ -148,7 +164,7 @@ def c_city(t, dur, p):
     elif a > 0:
         d.rounded_rectangle((56, 900, CW - 56, 1030), 18, fill=(17, 17, 17)); d.text((84, 942), p['tag1'], font=F('Inter-Bold.otf', 36), fill=(255, 255, 255), anchor='lm')
         d.text((84, 992), p['tag2'], font=F(MONOR, 22), fill=(180, 180, 180), anchor='lm')
-    note(d, 'REPRESENTAÇÃO ESQUEMÁTICA · SEM ESCALA', False); return c
+    note(d, 'FACHADA: IMAGEM ILUSTRATIVA INOVARIC · MAPA ESQUEMÁTICO' if p.get('photo') else 'REPRESENTAÇÃO ESQUEMÁTICA · SEM ESCALA', False); return c
 
 def c_exploded(t, dur, p):
     c, d = bg(); kick(d, p['kicker']); head(d, p['t1'], p['t2'])

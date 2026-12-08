@@ -138,3 +138,10 @@ Ainda não usados: o mapa 3D com trajeto e o mapa do Brasil com contador.
 3. QA obrigatório antes de entregar: **transcrever o vídeo FINAL** e comparar palavra a palavra com o bruto. Qualquer palavra faltando ou deformada reprova o render.
 4. Dado mostrado na tela (área, preço, planta) vem do material oficial da construtora. Conferir a legenda de cada imagem: a planta 5 do Costa Park é a Suíte+1Q **opcional de 63 m²**, e não "54 m²".
 5. Quando a fala cita planta, imóvel ou área comum, usar a imagem real (Drive) no card. Desenho esquemático só se não houver imagem.
+
+## Variar o formato entre vídeos da mesma leva (desde 08/12/2026)
+Nunca entregar uma leva com o mesmo esqueleto. `ed.render` tem 3 layouts (`layout=`) e 3 fechamentos (`end_style=`):
+- `editorial`: vídeo em card + índice lateral + wipe de linha (referência "10 animações"). Fechamento claro com grade.
+- `full`: tela cheia, barras de progresso estilo stories, selo de capítulo, cards em tela cheia com wipe, pílula de CTA. Fechamento `dark`.
+- `pip`: explicador. O gráfico sobe em tela cheia, o rosto fica em bolha no canto, a linha do tempo é horizontal e a legenda vai palavra por palavra. Fechamento `lime`.
+Numa leva de 3 vídeos, usar os 3. Variar também a ordem e o tipo dos cards.

@@ -59,3 +59,39 @@ ffmpeg, Python 3 com Pillow e numpy, Node com Playwright (já vêm no ambiente).
 - Gancho para o dia seguinte no fim da legenda ("amanhã eu mostro…"), criando série.
 - Chamada por palavra-chave nos comentários ("Comenta OBRA que eu te mando a tabela") com resposta automática na DM.
 - Prova com dados (prints de CRM/resultados) e bastidores ("POV: …").
+
+## Referência de estilo: "10 animações Claude" (editorial), para vídeos explicativos
+Referência enviada pelo Yuri em 08/12/2026. Use em vídeos de "explicar um conceito" (poder de compra, MCMV, comprar × alugar, financiamento). Primeiro vídeo nesse estilo: "Poder de compra explicado com uma caixa de Bis" (`poder.py`).
+
+**Página**
+- Fundo off-white (#F6F5F1) com grid de pontos discreto. Nada de gradiente escuro nem dourado na página.
+- No topo, um título preto e pesado (InterDisplay Black, cerca de 100px) com 2 a 3 palavras.
+- Abaixo dele, uma linha de acento em serifa itálica vermelha (#D63027) com uma estrela ✱, e depois um subtítulo cinza entre parênteses dizendo o público, ex.: "(para quem quer sair do aluguel)".
+- Microtextos em fonte mono (JetBrains Mono), cinza e em caixa alta: marca à esquerda, @ à direita.
+
+**Estrutura**
+- **Índice numerado à esquerda (01, 02…):** os nomes dos itens aparecem conforme o vídeo avança. O item ativo ganha uma marca-texto amarela (#FFE94A) que "pinta" da esquerda para a direita.
+- **Card arredondado à direita (raio ~44px, sombra suave, 720×1280):**
+  - Mostra o vídeo falado (talking head) ou a animação do item.
+  - A animação entra por cima do vídeo com fade de 0,18s e um "pop" de escala (0,965 → 1).
+  - O áudio da fala continua por baixo.
+- **Cards de animação:**
+  - Fundo preto (#0E0E10), ou claro no card final de virada.
+  - Kicker mono "0X · TEMA" com um traço vermelho embaixo.
+  - Frase curta em branco pesado, mais uma linha em serifa itálica vermelha.
+  - Um número gigante animado (contador 20→10, 0→63 m²) com sublinhado vermelho.
+  - Desenho em contorno vermelho (planta, área encolhendo, barras).
+- **Legendas dentro do card:** caixa alta, branco com contorno. A palavra falada no momento ganha um fundo amarelo com texto preto.
+- **Rodapé fixo:** "Salve o post e comente «PALAVRA»". A palavra vai em serifa itálica vermelha com marca-texto amarelo, seguida de uma linha cinza explicando o que a pessoa recebe.
+- **Cartela final:** grade com 3 dos cards do vídeo, depois "Comente «PALAVRA»" grande (o amarelo pinta a palavra) e, por fim, logo, WhatsApp, CRECI e a linha legal.
+
+**Ritmo**
+- Uma animação a cada 4 a 6 segundos de fala, sincronizada com a palavra-chave dita ("20", "63 metros", "diminuir", "ontem").
+- Corte todos os silêncios acima de 0,35s.
+- Alterne zoom 1,0 / 1,22 a cada corte, ancorado no rosto.
+
+**Regras**
+- Número que não tem fonte não vira dado: o gráfico leva "REPRESENTAÇÃO ILUSTRATIVA · SEM ESCALA" e não mostra valores.
+- Comparação contada pelo corretor é identificada como tal ("COMPARAÇÃO CONTADA PELO YURI").
+- Planta desenhada leva "PLANTA ILUSTRATIVA".
+- Cada palavra do CTA precisa de um gatilho criado no Kommo antes de postar.

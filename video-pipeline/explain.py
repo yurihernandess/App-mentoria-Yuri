@@ -512,10 +512,10 @@ if os.environ.get('TEST'):
     for i, im in enumerate(ims): sh.paste(im, (i * 360, 0))
     sh.save(OUT + '.test.jpg'); print('BODY', round(BODY, 2), {k: (round(a, 1), round(b, 1)) for k, (a, b) in S.items()}); sys.exit()
 # audio: concatena os blocos e trata a voz
-src = f'mcmv/aud/{K}.ogg'; vo = OUT + '.vo.wav'
+src = f'mcmv/clean/{K}.wav'; vo = OUT + '.vo.wav'  # src: RNNoise + máscara de fala (clean.py)
 parts = ''.join(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e - s - 0.04:.3f}:d=0.04[a{i}];" for i, (s, e) in enumerate(blocks))
 cat = ''.join(f'[a{i}]' for i in range(len(blocks))) + f'concat=n={len(blocks)}:v=0:a=1[c];'
-chain = "highpass=f=80,lowpass=f=12000,afftdn=nf=-25,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=ratio=3.5:threshold=-22dB:attack=5:release=90:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7"
+chain = "highpass=f=80,lowpass=f=12000,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,agate=threshold=0.01:ratio=2:range=0.25:attack=3:release=60,acompressor=ratio=3.5:threshold=-22dB:attack=5:release=90:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-filter_complex', parts + cat + f'[c]{chain},apad=whole_dur={TOTAL}[o]', '-map', '[o]', '-ar', '48000', '-t', f'{TOTAL:.3f}', vo], check=True)
 vf = OUT + '.v.mp4'
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', vo, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',

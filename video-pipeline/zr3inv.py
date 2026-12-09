@@ -93,6 +93,7 @@ elif K == 'DART':  # layout PIP com fim escuro, slider antes/depois e degraus
 
 if os.environ.get('WA'):  # versão convite WhatsApp oficial: sem botão "Saiba mais"
     cfg.update(cta=('Responda ', 'aqui', 'e agende sua visita'), end_cta=('Responda ', 'aqui'), end_sub='e agende sua visita')
+    if os.environ.get('WA') == '2': cfg['no_scene_cta'] = True
 ed.render(cfg, OUT)
 if not os.environ.get('TEST'):  # musica original segue por baixo da tela final
     tot = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout)

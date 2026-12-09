@@ -422,6 +422,7 @@ def render(cfg, OUT):
                 vis = name if i != act else name[:int(len(name) * clamp((T - sect[i]) / 0.3) + 0.999)]
                 d.text((104, y), vis, font=F('Inter-Bold.otf' if i == act else 'Inter-Medium.otf', 27), fill=INK if i == act else (110, 110, 106), anchor='lm')
     def bottom(fr):
+        if cfg.get('no_scene_cta'): return
         d = ImageDraw.Draw(fr); y = 1765; a, k = cfg['cta'][0], cfg['cta'][1]; f = F('InterDisplay-Black.otf', 44)
         wa, wk = d.textlength(a, font=f), d.textlength(k, font=F(SERIFB, 50)); x = W / 2 - (wa + wk) / 2
         d.text((x, y), a, font=f, fill=INK, anchor='ls'); d.rectangle((x + wa - 6, y - 40, x + wa + wk + 6, y + 10), fill=YEL); d.text((x + wa, y), k, font=F(SERIFB, 50), fill=INK, anchor='ls')
@@ -555,7 +556,7 @@ def render(cfg, OUT):
             d.rectangle((x + 86, y, x + 86 + w2 + 40, y + 78), fill=YEL); d.text((x + 106, y + 40), nm.upper(), font=f2, fill=INK, anchor='lm')
         intro(fr, T)
         cap_band(fr, T, 1695)
-        if not on:
+        if not on and not cfg.get('no_scene_cta'):
             a, k = cfg['cta'][0], cfg['cta'][1]; f = F('Inter-Bold.otf', 34); fk = F(SERIFB, 38)
             wa, wk = d.textlength(a, font=f), d.textlength(k, font=fk); x = W / 2 - (wa + wk) / 2 - 20
             d.rounded_rectangle((x, 1812, x + wa + wk + 40, 1876), 32, fill=(255, 255, 255)); d.text((x + 20, 1844), a, font=f, fill=INK, anchor='lm')

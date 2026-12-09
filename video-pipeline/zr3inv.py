@@ -91,6 +91,8 @@ elif K == 'DART':  # layout PIP com fim escuro, slider antes/depois e degraus
                end_thumbs=[('city', CITY, 2.2), ('still', dict(img=S('dartus_int')), 0), ('slider', SLIDER, 2.0), ('steps', STEPS, 2.4), ('still', dict(img=S('dartus')), 0), ('slider', SLIDER, 0.8)],
                end_sub='e receba plantas e valores no Artus e no Dualité', **COMMON)
 
+if os.environ.get('WA'):  # versão convite WhatsApp oficial: sem botão "Saiba mais"
+    cfg.update(cta=('Responda ', 'aqui', 'e agende sua visita'), end_cta=('Responda ', 'aqui'), end_sub='e agende sua visita')
 ed.render(cfg, OUT)
 if not os.environ.get('TEST'):  # musica original segue por baixo da tela final
     tot = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout)

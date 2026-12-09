@@ -1,0 +1,541 @@
+[
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Glória - Home Club Benjamin.jpg",
+  "bairro": "Glória",
+  "img": "fu/img/inovar_benjamin_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Perto do Centro e do distrito industrial",
+    "Endereço estratégico para quem trabalha na indústria ou no comércio central."
+   ],
+   [
+    "Acesso rápido à BR-101",
+    "Saída fácil para o resto da cidade e para o litoral."
+   ],
+   [
+    "Expoville no bairro",
+    "O centro de eventos e exposições da cidade fica no Glória."
+   ]
+  ],
+  "name": "Home Club Benjamin",
+  "sub": "Glória · Joinville",
+  "src": "Material comercial do empreendimento; Visite Joinville"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Glória - Dresden Urban Club.jpg",
+  "bairro": "Glória",
+  "img": "fu/img/rogga_dresden_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Perto do Centro e do distrito industrial",
+    "Endereço estratégico para quem trabalha na indústria ou no comércio central."
+   ],
+   [
+    "Acesso rápido à BR-101",
+    "Saída fácil para o resto da cidade e para o litoral."
+   ],
+   [
+    "Expoville no bairro",
+    "O centro de eventos e exposições da cidade fica no Glória."
+   ]
+  ],
+  "name": "Dresden Urban Club",
+  "sub": "Glória · Joinville",
+  "src": "Material comercial do empreendimento; Visite Joinville"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Glória - Torres do Glória.jpg",
+  "bairro": "Glória",
+  "img": "fu/img/rogga_torres-do-gloria_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Perto do Centro e do distrito industrial",
+    "Endereço estratégico para quem trabalha na indústria ou no comércio central."
+   ],
+   [
+    "Acesso rápido à BR-101",
+    "Saída fácil para o resto da cidade e para o litoral."
+   ],
+   [
+    "Expoville no bairro",
+    "O centro de eventos e exposições da cidade fica no Glória."
+   ]
+  ],
+  "name": "Torres do Glória",
+  "sub": "Glória · Joinville",
+  "src": "Material comercial do empreendimento; Visite Joinville"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/América - Celebra.jpg",
+  "bairro": "América",
+  "img": "fu/img/inovar_celebra_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Um dos bairros de maior renda",
+    "Renda familiar média de 7,8 salários mínimos, a 2ª maior da cidade."
+   ],
+   [
+    "Torre única de 15 andares",
+    "124 apartamentos na Rua Timbó, no coração do América."
+   ],
+   [
+    "Do studio à Suíte+2",
+    "Plantas de 26,29 m² a 60,27 m²: para morar ou investir."
+   ]
+  ],
+  "name": "Celebra",
+  "sub": "América · Joinville",
+  "src": "Joinville Bairro a Bairro 2026 (via NSC); Apresentação Celebra"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Costa e Silva - Home Club Costa Park.jpg",
+  "bairro": "Costa e Silva",
+  "img": "fu/img/inovar_costa-park_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Bairro que não para de crescer",
+    "2º mais populoso de Joinville: 34.028 moradores."
+   ],
+   [
+    "IFSC no bairro",
+    "O Câmpus Joinville do Instituto Federal fica no Costa e Silva."
+   ],
+   [
+    "Entre a indústria e o Centro",
+    "Ligação entre a zona industrial e o Centro, com acesso à BR-101."
+   ]
+  ],
+  "name": "Home Club Costa Park",
+  "sub": "Costa e Silva · Joinville",
+  "src": "IBGE Censo 2022; IFSC; material comercial da região"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Costa e Silva - Home Club Costa e Silva.jpg",
+  "bairro": "Costa e Silva",
+  "img": "fu/img/inovar_costa-e-silva_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Bairro que não para de crescer",
+    "2º mais populoso de Joinville: 34.028 moradores."
+   ],
+   [
+    "IFSC no bairro",
+    "O Câmpus Joinville do Instituto Federal fica no Costa e Silva."
+   ],
+   [
+    "Entre a indústria e o Centro",
+    "Ligação entre a zona industrial e o Centro, com acesso à BR-101."
+   ]
+  ],
+  "name": "Home Club Costa e Silva",
+  "sub": "Costa e Silva · Joinville",
+  "src": "IBGE Censo 2022; IFSC; material comercial da região"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Floresta - Floratta Urban Club.jpg",
+  "bairro": "Floresta",
+  "img": "fu/img/rogga_floratta_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Bairro consolidado",
+    "22.084 moradores: o 8º mais populoso da cidade."
+   ],
+   [
+    "Terminal Sul no bairro",
+    "Linhas de ônibus para toda Joinville a partir da Rua Santa Catarina."
+   ],
+   [
+    "Chave mais cedo",
+    "Entrega prevista para jun/2027."
+   ]
+  ],
+  "name": "Floratta Urban Club",
+  "sub": "Floresta · Joinville",
+  "src": "IBGE Censo 2022; Prefeitura de Joinville; Treinamento Floratta"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Itaum - Urban Baviera.jpg",
+  "bairro": "Itaum",
+  "img": "fu/img/rogga_baviera_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Terminal Itaum",
+    "Transporte coletivo integrado com toda a cidade."
+   ],
+   [
+    "Escola e comércio por perto",
+    "CEDUP, Mercado Albino e comércio de bairro no entorno."
+   ],
+   [
+    "Bairro com vida própria",
+    "14.449 moradores, com serviços a poucos passos."
+   ]
+  ],
+  "name": "Urban Baviera",
+  "sub": "Itaum · Joinville",
+  "src": "IBGE Censo 2022; Prefeitura de Joinville; Treinamento Urban Baviera"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Pirabeiraba - Urban Azaléia.jpg",
+  "bairro": "Pirabeiraba",
+  "img": "fu/img/rogga_azaleia_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "Acesso fácil à BR-101",
+    "Ligação rápida com o resto da cidade e a região."
+   ],
+   [
+    "Saúde perto de casa",
+    "Hospital Bethesda e Centro Comercial de Pirabeiraba no bairro."
+   ],
+   [
+    "Trabalho e lazer por perto",
+    "Polo industrial, Perini Business Park e Garten Shopping na região."
+   ]
+  ],
+  "name": "Urban Azaléia",
+  "sub": "Pirabeiraba · Joinville",
+  "src": "Treinamento Urban Azaléia; Instituição Bethesda"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Joinville - 01 Maior cidade de SC.jpg",
+  "img": "fu/img/inovar_costa-park_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "Joinville é a maior cidade de Santa Catarina.",
+  "body": "À frente da Capital. Mais gente morando e trabalhando aqui significa mais procura por moradia.",
+  "src": "IBGE, Censo 2022",
+  "big": "616 mil",
+  "unit": "HABITANTES"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Joinville - 02 Mais de 100 mil novos moradores.jpg",
+  "img": "fu/img/rogga_dresden_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "Joinville ganhou mais de 100 mil moradores em 12 anos.",
+  "body": "Entre os Censos de 2010 e 2022. Cidade que cresce precisa de novos apartamentos.",
+  "src": "IBGE, Censos 2010 e 2022",
+  "big": "+100 mil",
+  "unit": "MORADORES DESDE 2010"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Joinville - 03 IDH muito alto.jpg",
+  "img": "fu/img/inovar_benjamin_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O IDH de Joinville é considerado muito alto.",
+  "body": "21º lugar entre mais de 5 mil municípios do Brasil, com destaque para a longevidade.",
+  "src": "PNUD, Atlas do Desenvolvimento Humano (2010)",
+  "big": "0,809",
+  "unit": "IDHM · 21º DO BRASIL"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Joinville - 04 Economia forte.jpg",
+  "img": "fu/img/rogga_torres-do-gloria_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "Joinville está entre as maiores economias do país.",
+  "body": "2º maior PIB de Santa Catarina e 25º do Brasil. Emprego forte sustenta a procura por moradia.",
+  "src": "IBGE, PIB dos Municípios 2021",
+  "big": "R$ 45 bi",
+  "unit": "PIB MUNICIPAL"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Joinville - 05 Bolshoi.jpg",
+  "img": "fu/img/inovar_celebra_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "A única escola do Teatro Bolshoi fora da Rússia fica em Joinville.",
+  "body": "Desde 2000 a cidade forma bailarinos para o mundo. Cultura também é qualidade de vida.",
+  "src": "Escola do Teatro Bolshoi no Brasil",
+  "big": "Bolshoi",
+  "unit": "DESDE 2000"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Joinville - 06 Festival de Dança.jpg",
+  "img": "fu/img/rogga_floratta_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O maior festival de dança do mundo acontece aqui.",
+  "body": "Reconhecido pelo Guinness pelo número de participantes, o Festival de Dança de Joinville existe desde 1983.",
+  "src": "Guinness World Records; Visite Joinville",
+  "big": "Nº 1",
+  "unit": "DO MUNDO EM DANÇA"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Inovar - Home Club Costa Park.jpg",
+  "img": "fu/img/inovar_costa-park_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O Costa Park é o maior lançamento da história da construtora.",
+  "body": "2 torres, 10 pavimentos e 160 apartamentos no Costa e Silva, de 33 a 63 m².",
+  "src": "Apresentação Home Club Costa Park",
+  "name": "Home Club Costa Park",
+  "sub": "Costa e Silva · Joinville",
+  "big": "160",
+  "unit": "APARTAMENTOS"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Inovar - Home Club Benjamin.jpg",
+  "img": "fu/img/inovar_benjamin_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O Benjamin tem placa solar e carregador para carro elétrico.",
+  "body": "Energia limpa no condomínio ajuda a reduzir custos das áreas comuns e valoriza o imóvel.",
+  "src": "Apresentação Home Club Benjamin",
+  "name": "Home Club Benjamin",
+  "sub": "Glória · Joinville"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Rogga - Dresden Urban Club.jpg",
+  "img": "fu/img/rogga_dresden_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "A construtora do Dresden já está presente em 14 bairros de Joinville.",
+  "body": "34 empreendimentos e 27 entregas na cidade. Experiência local conta na hora de escolher onde investir.",
+  "src": "Treinamento Dresden Urban Club",
+  "name": "Dresden Urban Club",
+  "sub": "Glória · Joinville",
+  "big": "27",
+  "unit": "ENTREGAS EM JOINVILLE"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Rogga - Urban Baviera.jpg",
+  "img": "fu/img/rogga_baviera_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "A linha Urban foi pensada para quem quer sair do aluguel.",
+  "body": "Imóveis em regiões centrais, com financiamento facilitado, ideais para o primeiro apartamento.",
+  "src": "Treinamento Urban Baviera",
+  "name": "Urban Baviera",
+  "sub": "Itaum · Joinville"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/Rogga - Urban Azaléia.jpg",
+  "img": "fu/img/rogga_azaleia_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O Azaléia tem um terreno de mais de 48 mil m².",
+  "body": "6 torres e 336 apartamentos de 2 dormitórios, com entrega prevista para jun/2027.",
+  "src": "Treinamento Urban Azaléia",
+  "name": "Urban Azaléia",
+  "sub": "Pirabeiraba · Joinville",
+  "big": "48 mil m²",
+  "unit": "DE TERRENO"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/ZR3 - Dualite.jpg",
+  "img": "zr3n/st/dual_sala.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O Dualité tem mais de 800 m² de lazer.",
+  "body": "Apartamentos de 50 a 62 m² com suíte, a 2 minutos da BR-101.",
+  "src": "Material ZR3 Dualité",
+  "name": "Dualité",
+  "sub": "Decorado · Glória",
+  "big": "800 m²",
+  "unit": "DE LAZER"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/ZR3 - Artus.jpg",
+  "img": "zr3n/st/dartus_b.jpg",
+  "crop": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "head": "O decorado que você visita vale para dois endereços.",
+  "body": "A mesma planta existe no Artus e no Dualité: você conhece o apartamento e escolhe a localização.",
+  "src": "Material ZR3",
+  "name": "Artus",
+  "sub": "Decorado · Anita Garibaldi"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/ZR3 - Dualite.jpg",
+  "img": "zr3n/st/dual.jpg",
+  "crop": [
+   0.5,
+   0.35,
+   1.0
+  ],
+  "name": "Dualité",
+  "title": "investir no Dualité",
+  "sub": "Joinville · ZR3",
+  "items": [
+   [
+    "Suíte + 1 dormitório",
+    "Plantas de 50 a 62 m², pensadas para morar bem ou alugar."
+   ],
+   [
+    "Mais de 800 m² de lazer",
+    "Estrutura de clube que valoriza o imóvel e atrai inquilinos."
+   ],
+   [
+    "Entrada facilitada",
+    "Entrada parcelada direto com a construtora, a 2 min da BR-101."
+   ]
+  ],
+  "src": "Material ZR3 Dualité"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/ZR3 - Artus.jpg",
+  "img": "zr3n/st/a02.jpg",
+  "crop": [
+   0.5,
+   0.3,
+   1.0
+  ],
+  "name": "Artus",
+  "title": "investir no Artus",
+  "sub": "Joinville · ZR3",
+  "items": [
+   [
+    "Decorado pronto para visitar",
+    "Você vê o acabamento antes de decidir."
+   ],
+   [
+    "Planta compacta e funcional",
+    "A mesma planta do Dualité: escolha o endereço que preferir."
+   ],
+   [
+    "Alto padrão compacto",
+    "Acabamento superior em metragem eficiente: você paga pelo espaço que realmente usa."
+   ]
+  ],
+  "src": "Material ZR3"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/ZR3 - Studio G8.jpg",
+  "img": "zr3n/st/g8.jpg",
+  "crop": [
+   0.5,
+   0.3,
+   1.0
+  ],
+  "name": "Studio G8",
+  "title": "investir no Studio G8",
+  "sub": "Joinville · ZR3",
+  "items": [
+   [
+    "Studio para renda",
+    "Metragem compacta, pensada para quem quer investir e alugar."
+   ],
+   [
+    "Pré-lançamento",
+    "Quem entra primeiro escolhe as melhores unidades."
+   ],
+   [
+    "Alto padrão compacto",
+    "Projeto ZR3 com acabamento superior em metragem eficiente."
+   ]
+  ],
+  "src": "Material ZR3"
+ }
+]

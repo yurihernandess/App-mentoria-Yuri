@@ -1,0 +1,702 @@
+[
+ {
+  "theme": "dia",
+  "file": "Bom dia/Inovar - Home Club Benjamin.jpg",
+  "img": "fu/img/inovar_benjamin_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Home Club Benjamin",
+  "sub": "Glória · Joinville",
+  "phrase": "Morar compacto em condomínio clube: você paga pelos metros que usa e ganha piscina, academia e espaço gourmet sem sair de casa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Inovar - Home Club Benjamin.jpg",
+  "img": "fu/img/inovar_benjamin_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Benjamin",
+  "sub": "Glória · Joinville",
+  "phrase": "Lazer completo é um dos itens mais procurados por quem aluga. Condomínio clube é argumento forte para o inquilino.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Inovar - Home Club Benjamin.jpg",
+  "img": "fu/img/inovar_benjamin_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Benjamin",
+  "sub": "Glória · Joinville",
+  "phrase": "Imóvel novo dispensa reforma: você recebe as chaves e já pode morar ou alugar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Inovar - Home Club Benjamin.jpg",
+  "img": "fu/img/inovar_benjamin_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Benjamin",
+  "title": "investir no Benjamin",
+  "sub": "Glória · Joinville",
+  "items": [
+   [
+    "Lazer de clube",
+    "Piscina aquecida com prainha, academia, coworking e 2 salões gourmet."
+   ],
+   [
+    "Plantas para todo perfil",
+    "De 1 quarto (31,90 m²) a Suíte+1 com giardino (59,15 m²)."
+   ],
+   [
+    "Condomínio sustentável",
+    "Placa solar e carregador para carro elétrico. Entrega prevista: fev/2028."
+   ]
+  ],
+  "src": "Apresentação Home Club Benjamin"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Inovar - Celebra.jpg",
+  "img": "fu/img/inovar_celebra_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Celebra",
+  "sub": "América · Joinville",
+  "phrase": "Sair do aluguel começa pelo primeiro imóvel. O compacto é a porta de entrada mais acessível para ter algo no seu nome.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Inovar - Celebra.jpg",
+  "img": "fu/img/inovar_celebra_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Celebra",
+  "sub": "América · Joinville",
+  "phrase": "Maior cidade de SC e polo industrial, Joinville tem gente chegando para trabalhar e procurando onde morar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Inovar - Celebra.jpg",
+  "img": "fu/img/inovar_celebra_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Celebra",
+  "sub": "América · Joinville",
+  "phrase": "Planta inteligente aproveita cada metro: qualidade de vida sem pagar por espaço que você não usa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Inovar - Celebra.jpg",
+  "img": "fu/img/inovar_celebra_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Celebra",
+  "title": "investir no Celebra",
+  "sub": "América · Joinville",
+  "items": [
+   [
+    "Torre única, 15 andares",
+    "124 apartamentos no bairro América, na Rua Timbó."
+   ],
+   [
+    "Do studio à Suíte+2",
+    "Plantas de 26,29 m² a 60,27 m²: para morar ou investir."
+   ],
+   [
+    "Lazer completo",
+    "Piscina aquecida, quiosque com churrasqueira, academia, salão gourmet e coworking."
+   ]
+  ],
+  "src": "Apresentação Celebra"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Inovar - Home Club Costa Park.jpg",
+  "img": "fu/img/inovar_costa-park_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Home Club Costa Park",
+  "sub": "Costa e Silva · Joinville",
+  "phrase": "Comprar na planta dá tempo para se organizar: você planeja a entrada enquanto o prédio sobe.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Inovar - Home Club Costa Park.jpg",
+  "img": "fu/img/inovar_costa-park_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Costa Park",
+  "sub": "Costa e Silva · Joinville",
+  "phrase": "Menos área para limpar e manter, mais tempo para você. Praticidade é o que faz o compacto ser tão procurado.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Inovar - Home Club Costa Park.jpg",
+  "img": "fu/img/inovar_costa-park_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Costa Park",
+  "sub": "Costa e Silva · Joinville",
+  "phrase": "Ter imóvel próprio protege a sua família do reajuste anual do aluguel.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Inovar - Home Club Costa Park.jpg",
+  "img": "fu/img/inovar_costa-park_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Costa Park",
+  "title": "investir no Costa Park",
+  "sub": "Costa e Silva · Joinville",
+  "items": [
+   [
+    "O maior lançamento da Inovar",
+    "2 torres, 10 pavimentos e 160 apartamentos na Zona Norte."
+   ],
+   [
+    "Plantas de 33 a 63 m²",
+    "Studio, Suíte+1 e Suíte+2. Entrega prevista: dez/2029."
+   ],
+   [
+    "Lazer climatizado",
+    "Piscina com aquecimento, academia, coworking e salão gourmet."
+   ]
+  ],
+  "src": "Apresentação Home Club Costa Park"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Inovar - Home Club Costa e Silva.jpg",
+  "img": "fu/img/inovar_costa-e-silva_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Home Club Costa e Silva",
+  "sub": "Costa e Silva · Joinville",
+  "phrase": "Lazer completo é um dos itens mais procurados por quem aluga. Condomínio clube é argumento forte para o inquilino.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Inovar - Home Club Costa e Silva.jpg",
+  "img": "fu/img/inovar_costa-e-silva_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Costa e Silva",
+  "sub": "Costa e Silva · Joinville",
+  "phrase": "Imóvel novo dispensa reforma: você recebe as chaves e já pode morar ou alugar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Inovar - Home Club Costa e Silva.jpg",
+  "img": "fu/img/inovar_costa-e-silva_aerea_extra.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Costa e Silva",
+  "sub": "Costa e Silva · Joinville",
+  "phrase": "Morar compacto em condomínio clube: você paga pelos metros que usa e ganha piscina, academia e espaço gourmet sem sair de casa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Inovar - Home Club Costa e Silva.jpg",
+  "img": "fu/img/inovar_costa-e-silva_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Costa e Silva",
+  "title": "investir no Costa e Silva",
+  "sub": "Costa e Silva · Joinville",
+  "items": [
+   [
+    "Studio a Suíte+2",
+    "Plantas de 23,25 m² a 66,35 m²: do investidor à família."
+   ],
+   [
+    "Opção Giardino",
+    "Suíte+1 com área privativa ao ar livre."
+   ],
+   [
+    "Lazer de clube",
+    "Piscina adulto e infantil, salão de festas, gourmet, academia e coworking."
+   ]
+  ],
+  "src": "Apresentação Home Club Costa e Silva"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Inovar - Home Club Brasil 70.jpg",
+  "img": "fu/img/inovar_brasil-70_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Home Club Brasil 70",
+  "sub": "Rua Brasil · Joinville",
+  "phrase": "Maior cidade de SC e polo industrial, Joinville tem gente chegando para trabalhar e procurando onde morar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Inovar - Home Club Brasil 70.jpg",
+  "img": "fu/img/inovar_brasil-70_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Brasil 70",
+  "sub": "Rua Brasil · Joinville",
+  "phrase": "Planta inteligente aproveita cada metro: qualidade de vida sem pagar por espaço que você não usa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Inovar - Home Club Brasil 70.jpg",
+  "img": "fu/img/inovar_brasil-70_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Brasil 70",
+  "sub": "Rua Brasil · Joinville",
+  "phrase": "Sair do aluguel começa pelo primeiro imóvel. O compacto é a porta de entrada mais acessível para ter algo no seu nome.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Inovar - Home Club Brasil 70.jpg",
+  "img": "fu/img/inovar_brasil-70_piscina_extra.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Home Club Brasil 70",
+  "title": "investir no Brasil 70",
+  "sub": "Rua Brasil · Joinville",
+  "items": [
+   [
+    "Rooftop",
+    "Área de lazer no alto do prédio, com vista."
+   ],
+   [
+    "Plantas maiores",
+    "Suíte+2 de 62,67 a 64,61 m² e Giardino Suíte+1 até 76,98 m²."
+   ],
+   [
+    "Lazer para toda a família",
+    "Piscina adulto e infantil, petplace, coworking e salão gourmet."
+   ]
+  ],
+  "src": "Apresentação Home Club Brasil 70"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Rogga - Dresden Urban Club.jpg",
+  "img": "fu/img/rogga_dresden_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Dresden Urban Club",
+  "sub": "Glória · Joinville",
+  "phrase": "Menos área para limpar e manter, mais tempo para você. Praticidade é o que faz o compacto ser tão procurado.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Rogga - Dresden Urban Club.jpg",
+  "img": "fu/img/rogga_dresden_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Dresden Urban Club",
+  "sub": "Glória · Joinville",
+  "phrase": "Ter imóvel próprio protege a sua família do reajuste anual do aluguel.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Rogga - Dresden Urban Club.jpg",
+  "img": "fu/img/rogga_dresden_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Dresden Urban Club",
+  "sub": "Glória · Joinville",
+  "phrase": "Comprar na planta dá tempo para se organizar: você planeja a entrada enquanto o prédio sobe.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Rogga - Dresden Urban Club.jpg",
+  "img": "fu/img/rogga_dresden_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Dresden Urban Club",
+  "title": "investir no Dresden",
+  "sub": "Glória · Joinville",
+  "items": [
+   [
+    "2 dormitórios",
+    "De 51,59 a 52,48 m², com opções de giardino até 63,36 m²."
+   ],
+   [
+    "Lazer completo",
+    "Piscina adulto e infantil, salão de festas, gourmet, quiosque com churrasqueira e petplace."
+   ],
+   [
+    "Tempo para planejar",
+    "Lançamento 2026, com entrega prevista para jul/2029."
+   ]
+  ],
+  "src": "Treinamento Dresden Urban Club"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Rogga - Urban Azaléia.jpg",
+  "img": "fu/img/rogga_azaleia_lazer.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Urban Azaléia",
+  "sub": "Pirabeiraba · Joinville",
+  "phrase": "Imóvel novo dispensa reforma: você recebe as chaves e já pode morar ou alugar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Rogga - Urban Azaléia.jpg",
+  "img": "fu/img/rogga_azaleia_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Urban Azaléia",
+  "sub": "Pirabeiraba · Joinville",
+  "phrase": "Morar compacto em condomínio clube: você paga pelos metros que usa e ganha piscina, academia e espaço gourmet sem sair de casa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Rogga - Urban Azaléia.jpg",
+  "img": "fu/img/rogga_azaleia_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Urban Azaléia",
+  "sub": "Pirabeiraba · Joinville",
+  "phrase": "Lazer completo é um dos itens mais procurados por quem aluga. Condomínio clube é argumento forte para o inquilino.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Rogga - Urban Azaléia.jpg",
+  "img": "fu/img/rogga_azaleia_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Urban Azaléia",
+  "title": "investir no Azaléia",
+  "sub": "Pirabeiraba · Joinville",
+  "items": [
+   [
+    "2 dormitórios",
+    "De 47,60 a 48,35 m², com giardinos até 67,20 m²."
+   ],
+   [
+    "Lazer ao ar livre",
+    "Piscina adulto e infantil, praça do fogo, pista de caminhada e playground."
+   ],
+   [
+    "Chave mais cedo",
+    "Entrega prevista para jun/2027."
+   ]
+  ],
+  "src": "Treinamento Urban Azaléia"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Rogga - Urban Baviera.jpg",
+  "img": "fu/img/rogga_baviera_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Urban Baviera",
+  "sub": "Itaum · Joinville",
+  "phrase": "Planta inteligente aproveita cada metro: qualidade de vida sem pagar por espaço que você não usa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Rogga - Urban Baviera.jpg",
+  "img": "fu/img/rogga_baviera_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Urban Baviera",
+  "sub": "Itaum · Joinville",
+  "phrase": "Sair do aluguel começa pelo primeiro imóvel. O compacto é a porta de entrada mais acessível para ter algo no seu nome.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Rogga - Urban Baviera.jpg",
+  "img": "fu/img/rogga_baviera_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Urban Baviera",
+  "sub": "Itaum · Joinville",
+  "phrase": "Maior cidade de SC e polo industrial, Joinville tem gente chegando para trabalhar e procurando onde morar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Rogga - Urban Baviera.jpg",
+  "img": "fu/img/rogga_baviera_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Urban Baviera",
+  "title": "investir no Baviera",
+  "sub": "Itaum · Joinville",
+  "items": [
+   [
+    "Feito para sair do aluguel",
+    "Linha Urban: financiamento facilitado, ideal para o primeiro apartamento."
+   ],
+   [
+    "Plantas com giardino",
+    "De 47,60 a 48,35 m², e giardinos até 67,15 m²."
+   ],
+   [
+    "Lazer com prainha",
+    "Piscina adulto e infantil, praça do fogo, gourmet e playground."
+   ]
+  ],
+  "src": "Treinamento Urban Baviera"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Rogga - Floratta Urban Club.jpg",
+  "img": "fu/img/rogga_floratta_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Floratta Urban Club",
+  "sub": "Floresta · Joinville",
+  "phrase": "Ter imóvel próprio protege a sua família do reajuste anual do aluguel.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Rogga - Floratta Urban Club.jpg",
+  "img": "fu/img/rogga_floratta_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Floratta Urban Club",
+  "sub": "Floresta · Joinville",
+  "phrase": "Comprar na planta dá tempo para se organizar: você planeja a entrada enquanto o prédio sobe.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Rogga - Floratta Urban Club.jpg",
+  "img": "fu/img/rogga_floratta_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Floratta Urban Club",
+  "sub": "Floresta · Joinville",
+  "phrase": "Menos área para limpar e manter, mais tempo para você. Praticidade é o que faz o compacto ser tão procurado.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Rogga - Floratta Urban Club.jpg",
+  "img": "fu/img/rogga_floratta_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Floratta Urban Club",
+  "title": "investir no Floratta",
+  "sub": "Floresta · Joinville",
+  "items": [
+   [
+    "2 dormitórios",
+    "De 50,26 a 51,06 m², com giardinos até 68,49 m²."
+   ],
+   [
+    "Lazer completo",
+    "Piscina adulto e infantil, gourmet, quiosque com churrasqueira, playground e pergolado."
+   ],
+   [
+    "Chave mais cedo",
+    "Entrega prevista para jun/2027."
+   ]
+  ],
+  "src": "Treinamento Floratta Urban Club"
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/Rogga - Torres do Glória.jpg",
+  "img": "fu/img/rogga_torres-do-gloria_dia.jpg",
+  "crop": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "name": "Torres do Glória",
+  "sub": "Glória · Joinville",
+  "phrase": "Morar compacto em condomínio clube: você paga pelos metros que usa e ganha piscina, academia e espaço gourmet sem sair de casa.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/Rogga - Torres do Glória.jpg",
+  "img": "fu/img/rogga_torres-do-gloria_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Torres do Glória",
+  "sub": "Glória · Joinville",
+  "phrase": "Lazer completo é um dos itens mais procurados por quem aluga. Condomínio clube é argumento forte para o inquilino.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/Rogga - Torres do Glória.jpg",
+  "img": "fu/img/rogga_torres-do-gloria_noite.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Torres do Glória",
+  "sub": "Glória · Joinville",
+  "phrase": "Imóvel novo dispensa reforma: você recebe as chaves e já pode morar ou alugar.",
+  "why": "POR QUE O COMPACTO"
+ },
+ {
+  "theme": "motivos",
+  "file": "3 motivos para investir/Rogga - Torres do Glória.jpg",
+  "img": "fu/img/rogga_torres-do-gloria_lazer.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Torres do Glória",
+  "title": "investir no Torres do Glória",
+  "sub": "Glória · Joinville",
+  "items": [
+   [
+    "Plantas com giardino",
+    "De 50,26 a 51,06 m², e giardinos até 77,27 m²."
+   ],
+   [
+    "Lazer de clube",
+    "Piscina com prainha, quadra de areia, academia, salão de festas e gourmet."
+   ],
+   [
+    "Obra em andamento",
+    "Início em out/2024, entrega prevista para jun/2027."
+   ]
+  ],
+  "src": "Treinamento Torres do Glória"
+ }
+]

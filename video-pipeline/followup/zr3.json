@@ -1,0 +1,119 @@
+[
+ {
+  "theme": "dia",
+  "file": "Bom dia/ZR3 - Dualite.jpg",
+  "img": "zr3n/st/dual.jpg",
+  "crop": [
+   0.5,
+   0.35,
+   1.0
+  ],
+  "name": "Dualité",
+  "sub": "Glória · Joinville",
+  "phrase": "Menos metros, mais localização. No alto padrão compacto, você investe onde Joinville quer morar."
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/ZR3 - Dualite.jpg",
+  "img": "zr3n/st/dual_sala.jpg",
+  "crop": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "name": "Dualité",
+  "sub": "Decorado · Glória",
+  "phrase": "Comprar na planta permite parcelar a entrada durante a obra e receber um imóvel novo, pronto para morar ou alugar."
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/ZR3 - Dualite.jpg",
+  "img": "zr3n/st/dual_suite.jpg",
+  "crop": [
+   0.5,
+   0.6,
+   1.0
+  ],
+  "name": "Dualité",
+  "sub": "Decorado · Glória",
+  "phrase": "O compacto de alto padrão agrada dois públicos: quem quer morar e quem quer investir. Mais compradores na hora de revender."
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/ZR3 - Artus.jpg",
+  "img": "zr3n/st/a02.jpg",
+  "crop": [
+   0.5,
+   0.3,
+   1.0
+  ],
+  "name": "Artus",
+  "sub": "Anita Garibaldi · Joinville",
+  "phrase": "Entrada menor, acabamento de alto padrão: você entra nesse mercado sem imobilizar todo o seu capital em um único imóvel."
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/ZR3 - Artus.jpg",
+  "img": "zr3n/st/a07_int.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Artus",
+  "sub": "Anita Garibaldi · Joinville",
+  "phrase": "Maior cidade de SC e polo industrial, Joinville atrai profissionais que procuram morar compacto, bem localizado e com qualidade."
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/ZR3 - Artus.jpg",
+  "img": "zr3n/st/dartus_b.jpg",
+  "crop": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "name": "Artus",
+  "sub": "Decorado · Anita Garibaldi",
+  "phrase": "Planta inteligente e acabamento de alto nível: o tipo de imóvel que se destaca na hora de alugar e de revender."
+ },
+ {
+  "theme": "dia",
+  "file": "Bom dia/ZR3 - Studio G8.jpg",
+  "img": "zr3n/st/g8.jpg",
+  "crop": [
+   0.5,
+   0.3,
+   1.0
+  ],
+  "name": "Studio G8",
+  "sub": "América · Joinville",
+  "phrase": "Quem mora sozinho ou a dois quer praticidade: pouco espaço para cuidar e tudo perto. É exatamente o público do compacto."
+ },
+ {
+  "theme": "tarde",
+  "file": "Boa tarde/ZR3 - Studio G8.jpg",
+  "img": "zr3n/st/g8.jpg",
+  "crop": [
+   0.5,
+   0.62,
+   1.15
+  ],
+  "name": "Studio G8",
+  "sub": "América · Joinville",
+  "phrase": "Em vez de um imóvel grande, dois compactos: a renda fica dividida em mais de uma unidade e o risco de ficar sem inquilino cai."
+ },
+ {
+  "theme": "noite",
+  "file": "Boa noite/ZR3 - Studio G8.jpg",
+  "img": "zr3n/st/g8_int.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "name": "Studio G8",
+  "sub": "América · Joinville",
+  "phrase": "Menos metros quadrados também significam manutenção e condomínio mais leves. A conta do investimento fica mais previsível."
+ }
+]

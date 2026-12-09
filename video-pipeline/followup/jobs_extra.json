@@ -432,8 +432,8 @@
    1.0
   ],
   "head": "O Dualité tem mais de 800 m² de lazer.",
-  "body": "Apartamentos de 50 a 62 m² com suíte, a 2 minutos da BR-101.",
-  "src": "Material ZR3 Dualité",
+  "body": "Duas torres com suíte + 1 dormitório, de 50 a 132 m², a 2 minutos da BR-101.",
+  "src": "LP Alto Padrão Compacto (ZR3)",
   "name": "Dualité",
   "sub": "Decorado · Glória",
   "big": "800 m²",
@@ -442,17 +442,19 @@
  {
   "theme": "sabia",
   "file": "Você sabia/ZR3 - Artus.jpg",
-  "img": "zr3n/st/dartus_b.jpg",
+  "img": "zr3n/st/a07_int.jpg",
   "crop": [
    0.5,
-   0.55,
+   0.5,
    1.0
   ],
-  "head": "O decorado que você visita vale para dois endereços.",
-  "body": "A mesma planta existe no Artus e no Dualité: você conhece o apartamento e escolhe a localização.",
-  "src": "Material ZR3",
+  "head": "O Artus tem mais de 1.000 m² de lazer.",
+  "body": "Piscina com borda infinita e prainha, beach tennis, futevôlei, spa com sauna e academia. Entrega prevista: mar/2028.",
+  "src": "LP Alto Padrão Compacto (ZR3)",
   "name": "Artus",
-  "sub": "Decorado · Anita Garibaldi"
+  "sub": "Anita Garibaldi · Joinville",
+  "big": "1.000 m²",
+  "unit": "DE LAZER"
  },
  {
   "theme": "motivos",
@@ -465,22 +467,22 @@
   ],
   "name": "Dualité",
   "title": "investir no Dualité",
-  "sub": "Joinville · ZR3",
+  "sub": "Glória · Joinville",
   "items": [
    [
-    "Suíte + 1 dormitório",
-    "Plantas de 50 a 62 m², pensadas para morar bem ou alugar."
+    "Duas torres no Glória",
+    "Suíte + 1 dormitório, de 50 a 132 m², com unidades Giardino."
    ],
    [
     "Mais de 800 m² de lazer",
-    "Estrutura de clube que valoriza o imóvel e atrai inquilinos."
+    "Piscina com prainha e borda infinita, coworking e minimercado."
    ],
    [
     "Entrada facilitada",
     "Entrada parcelada direto com a construtora, a 2 min da BR-101."
    ]
   ],
-  "src": "Material ZR3 Dualité"
+  "src": "LP Alto Padrão Compacto (ZR3)"
  },
  {
   "theme": "motivos",
@@ -493,22 +495,22 @@
   ],
   "name": "Artus",
   "title": "investir no Artus",
-  "sub": "Joinville · ZR3",
+  "sub": "Anita Garibaldi · Joinville",
   "items": [
    [
-    "Decorado pronto para visitar",
-    "Você vê o acabamento antes de decidir."
+    "Mais de 1.000 m² de lazer",
+    "Piscina com borda infinita, beach tennis, spa e academia."
    ],
    [
-    "Planta compacta e funcional",
-    "A mesma planta do Dualité: escolha o endereço que preferir."
+    "13 tipologias, 22 a 53 m²",
+    "Lofts e suíte + 1 dormitório, com sacada e churrasqueira."
    ],
    [
-    "Alto padrão compacto",
-    "Acabamento superior em metragem eficiente: você paga pelo espaço que realmente usa."
+    "Vizinho do Cidade das Águas",
+    "A poucos metros de um dos lançamentos que movimentam a região."
    ]
   ],
-  "src": "Material ZR3"
+  "src": "LP Alto Padrão Compacto (ZR3); Hernandes"
  },
  {
   "theme": "motivos",
@@ -521,21 +523,165 @@
   ],
   "name": "Studio G8",
   "title": "investir no Studio G8",
-  "sub": "Joinville · ZR3",
+  "sub": "América · Joinville",
   "items": [
    [
-    "Studio para renda",
-    "Metragem compacta, pensada para quem quer investir e alugar."
+    "Pensado para render",
+    "Studios de 21 a 22 m² projetados para locação de curta temporada."
    ],
    [
-    "Pré-lançamento",
-    "Quem entra primeiro escolhe as melhores unidades."
+    "Perto do Cau Hansen",
+    "A menos de 1 km do Centro de Eventos, no bairro América."
    ],
    [
-    "Alto padrão compacto",
-    "Projeto ZR3 com acabamento superior em metragem eficiente."
+    "Planta otimizada",
+    "Cozinha integrada, bancada de trabalho e 9 tipologias. Entrega 2029."
    ]
   ],
-  "src": "Material ZR3"
+  "src": "LP Alto Padrão Compacto (ZR3)"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/ZR3 - Studio G8.jpg",
+  "img": "zr3n/st/g8_int.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "head": "O Studio G8 foi projetado para locação de curta temporada.",
+  "body": "Studios de 21 a 22 m² a menos de 1 km do Centro de Eventos Cau Hansen, no América.",
+  "src": "LP Alto Padrão Compacto (ZR3)",
+  "name": "Studio G8",
+  "sub": "América · Joinville",
+  "big": "21 m²",
+  "unit": "STUDIO PARA RENDA"
+ },
+ {
+  "theme": "sabia",
+  "file": "Você sabia/ZR3 - Decorado Artus e Dualite.jpg",
+  "img": "zr3n/st/dartus_b.jpg",
+  "crop": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "head": "O decorado que você visita vale para dois endereços.",
+  "body": "A mesma planta existe no Artus e no Dualité: você conhece o apartamento e escolhe a localização.",
+  "src": "Material ZR3",
+  "name": "Artus e Dualité",
+  "sub": "Decorado ZR3"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Anita Garibaldi - Artus.jpg",
+  "bairro": "Anita Garibaldi",
+  "img": "zr3n/st/a02.jpg",
+  "crop": [
+   0.5,
+   0.3,
+   1.0
+  ],
+  "items": [
+   [
+    "Vizinho do Cidade das Águas",
+    "O Artus fica a poucos metros do lançamento que movimenta a região."
+   ],
+   [
+    "Região em valorização",
+    "Um dos bairros que mais se valorizam em Joinville."
+   ],
+   [
+    "Lazer de resort",
+    "Mais de 1.000 m² de lazer, com piscina de borda infinita e spa."
+   ]
+  ],
+  "name": "Artus",
+  "sub": "Anita Garibaldi · Joinville",
+  "src": "Hernandes Negócios Imobiliários; LP Alto Padrão Compacto (ZR3)"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Glória - Dualite.jpg",
+  "bairro": "Glória",
+  "img": "zr3n/st/dual.jpg",
+  "crop": [
+   0.5,
+   0.35,
+   1.0
+  ],
+  "items": [
+   [
+    "Perto do Centro e do distrito industrial",
+    "Endereço estratégico para quem trabalha na indústria ou no comércio central."
+   ],
+   [
+    "Acesso rápido à BR-101",
+    "Saída fácil para o resto da cidade e para o litoral."
+   ],
+   [
+    "Expoville no bairro",
+    "O centro de eventos e exposições da cidade fica no Glória."
+   ]
+  ],
+  "name": "Dualité",
+  "sub": "Glória · Joinville",
+  "src": "Material comercial do empreendimento; Visite Joinville"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/América - Studio G8.jpg",
+  "bairro": "América",
+  "img": "zr3n/st/g8.jpg",
+  "crop": [
+   0.5,
+   0.3,
+   1.0
+  ],
+  "items": [
+   [
+    "Um dos bairros de maior renda",
+    "Renda familiar média de 7,8 salários mínimos, a 2ª maior da cidade."
+   ],
+   [
+    "Perto do Cau Hansen",
+    "A menos de 1 km do Centro de Eventos Cau Hansen."
+   ],
+   [
+    "Comércio na porta",
+    "Na Rua Marechal Floriano Peixoto, atrás do Balaroti."
+   ]
+  ],
+  "name": "Studio G8",
+  "sub": "América · Joinville",
+  "src": "Joinville Bairro a Bairro 2026 (via NSC); LP Alto Padrão Compacto (ZR3)"
+ },
+ {
+  "theme": "bairro",
+  "file": "Por que morar no bairro/Saguaçu - Home Club Brasil 70.jpg",
+  "bairro": "Saguaçu",
+  "img": "fu/img/inovar_brasil-70_dia.jpg",
+  "crop": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "items": [
+   [
+    "A poucos metros do Alvorada",
+    "Localização prática no Saguaçu, perto do dia a dia."
+   ],
+   [
+    "Rooftop com vista",
+    "Área de lazer no alto do prédio."
+   ],
+   [
+    "Plantas maiores",
+    "Suíte+2 de 62,67 a 64,61 m² e Giardino Suíte+1 até 76,98 m²."
+   ]
+  ],
+  "name": "Home Club Brasil 70",
+  "sub": "Saguaçu · Joinville",
+  "src": "Hernandes Negócios Imobiliários; Apresentação Home Club Brasil 70"
  }
 ]

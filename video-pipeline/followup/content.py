@@ -5,7 +5,7 @@ P = {  # slug: (marca, nome, sub, dia, tarde, noite, motivos_img, bairro)
  'celebra':   ('Inovar','Celebra','América · Joinville', I+'inovar_celebra_dia.jpg', I+'inovar_celebra_dia.jpg', I+'inovar_celebra_noite.jpg', I+'inovar_celebra_lazer.jpg','América'),
  'costapark': ('Inovar','Home Club Costa Park','Costa e Silva · Joinville', I+'inovar_costa-park_dia.jpg', I+'inovar_costa-park_lazer.jpg', I+'inovar_costa-park_noite.jpg', I+'inovar_costa-park_noite.jpg','Costa e Silva'),
  'costaesilva':('Inovar','Home Club Costa e Silva','Costa e Silva · Joinville', I+'inovar_costa-e-silva_dia.jpg', I+'inovar_costa-e-silva_lazer.jpg', I+'inovar_costa-e-silva_aerea_extra.jpg', I+'inovar_costa-e-silva_lazer.jpg','Costa e Silva'),
- 'brasil70':  ('Inovar','Home Club Brasil 70','Rua Brasil · Joinville', I+'inovar_brasil-70_dia.jpg', I+'inovar_brasil-70_lazer.jpg', I+'inovar_brasil-70_noite.jpg', I+'inovar_brasil-70_piscina_extra.jpg',None),
+ 'brasil70':  ('Inovar','Home Club Brasil 70','Saguaçu · Joinville', I+'inovar_brasil-70_dia.jpg', I+'inovar_brasil-70_lazer.jpg', I+'inovar_brasil-70_noite.jpg', I+'inovar_brasil-70_piscina_extra.jpg','Saguaçu'),
  'dresden':   ('Rogga','Dresden Urban Club','Glória · Joinville', I+'rogga_dresden_dia.jpg', I+'rogga_dresden_lazer.jpg', I+'rogga_dresden_noite.jpg', I+'rogga_dresden_lazer.jpg','Glória'),
  'azaleia':   ('Rogga','Urban Azaléia','Pirabeiraba · Joinville', I+'rogga_azaleia_lazer.jpg', I+'rogga_azaleia_dia.jpg', I+'rogga_azaleia_noite.jpg', I+'rogga_azaleia_noite.jpg','Pirabeiraba'),
  'baviera':   ('Rogga','Urban Baviera','Itaum · Joinville', I+'rogga_baviera_dia.jpg', I+'rogga_baviera_lazer.jpg', I+'rogga_baviera_noite.jpg', I+'rogga_baviera_dia.jpg','Itaum'),

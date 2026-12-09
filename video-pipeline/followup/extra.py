@@ -50,21 +50,37 @@ S('Inovar - Home Club Benjamin.jpg',I+'inovar_benjamin_lazer.jpg','O Benjamin te
 S('Rogga - Dresden Urban Club.jpg',I+'rogga_dresden_lazer.jpg','A construtora do Dresden já está presente em 14 bairros de Joinville.','34 empreendimentos e 27 entregas na cidade. Experiência local conta na hora de escolher onde investir.','Treinamento Dresden Urban Club','Dresden Urban Club','Glória · Joinville',big='27',unit='ENTREGAS EM JOINVILLE')
 S('Rogga - Urban Baviera.jpg',I+'rogga_baviera_lazer.jpg','A linha Urban foi pensada para quem quer sair do aluguel.','Imóveis em regiões centrais, com financiamento facilitado, ideais para o primeiro apartamento.','Treinamento Urban Baviera','Urban Baviera','Itaum · Joinville')
 S('Rogga - Urban Azaléia.jpg',I+'rogga_azaleia_lazer.jpg','O Azaléia tem um terreno de mais de 48 mil m².','6 torres e 336 apartamentos de 2 dormitórios, com entrega prevista para jun/2027.','Treinamento Urban Azaléia','Urban Azaléia','Pirabeiraba · Joinville',big='48 mil m²',unit='DE TERRENO')
-S('ZR3 - Dualite.jpg',Z+'dual_sala.jpg','O Dualité tem mais de 800 m² de lazer.','Apartamentos de 50 a 62 m² com suíte, a 2 minutos da BR-101.','Material ZR3 Dualité','Dualité','Decorado · Glória',big='800 m²',unit='DE LAZER')
-S('ZR3 - Artus.jpg',Z+'dartus_b.jpg','O decorado que você visita vale para dois endereços.','A mesma planta existe no Artus e no Dualité: você conhece o apartamento e escolhe a localização.','Material ZR3','Artus','Decorado · Anita Garibaldi',crop=(0.5,0.55,1.0))
+S('ZR3 - Dualite.jpg',Z+'dual_sala.jpg','O Dualité tem mais de 800 m² de lazer.','Duas torres com suíte + 1 dormitório, de 50 a 132 m², a 2 minutos da BR-101.','LP Alto Padrão Compacto (ZR3)','Dualité','Decorado · Glória',big='800 m²',unit='DE LAZER')
+S('ZR3 - Artus.jpg',Z+'a07_int.jpg','O Artus tem mais de 1.000 m² de lazer.','Piscina com borda infinita e prainha, beach tennis, futevôlei, spa com sauna e academia. Entrega prevista: mar/2028.','LP Alto Padrão Compacto (ZR3)','Artus','Anita Garibaldi · Joinville',big='1.000 m²',unit='DE LAZER')
 
 def M(file,img,title,sub,items,src,name,crop=(0.5,0.5,1.0)):
     J.append(dict(theme='motivos',file='3 motivos para investir/'+file,img=img,crop=list(crop),name=name,title=title,sub=sub,items=items,src=src))
-M('ZR3 - Dualite.jpg',Z+'dual.jpg','investir no Dualité','Joinville · ZR3',
-  [('Suíte + 1 dormitório','Plantas de 50 a 62 m², pensadas para morar bem ou alugar.'),
-   ('Mais de 800 m² de lazer','Estrutura de clube que valoriza o imóvel e atrai inquilinos.'),
-   ('Entrada facilitada','Entrada parcelada direto com a construtora, a 2 min da BR-101.')],'Material ZR3 Dualité','Dualité',(0.5,0.35,1.0))
-M('ZR3 - Artus.jpg',Z+'a02.jpg','investir no Artus','Joinville · ZR3',
-  [('Decorado pronto para visitar','Você vê o acabamento antes de decidir.'),
-   ('Planta compacta e funcional','A mesma planta do Dualité: escolha o endereço que preferir.'),
-   ('Alto padrão compacto','Acabamento superior em metragem eficiente: você paga pelo espaço que realmente usa.')],'Material ZR3','Artus',(0.5,0.3,1.0))
-M('ZR3 - Studio G8.jpg',Z+'g8.jpg','investir no Studio G8','Joinville · ZR3',
-  [('Studio para renda','Metragem compacta, pensada para quem quer investir e alugar.'),
-   ('Pré-lançamento','Quem entra primeiro escolhe as melhores unidades.'),
-   ('Alto padrão compacto','Projeto ZR3 com acabamento superior em metragem eficiente.')],'Material ZR3','Studio G8',(0.5,0.3,1.0))
+LPS='LP Alto Padrão Compacto (ZR3)'
+M('ZR3 - Dualite.jpg',Z+'dual.jpg','investir no Dualité','Glória · Joinville',
+  [('Duas torres no Glória','Suíte + 1 dormitório, de 50 a 132 m², com unidades Giardino.'),
+   ('Mais de 800 m² de lazer','Piscina com prainha e borda infinita, coworking e minimercado.'),
+   ('Entrada facilitada','Entrada parcelada direto com a construtora, a 2 min da BR-101.')],LPS,'Dualité',(0.5,0.35,1.0))
+M('ZR3 - Artus.jpg',Z+'a02.jpg','investir no Artus','Anita Garibaldi · Joinville',
+  [('Mais de 1.000 m² de lazer','Piscina com borda infinita, beach tennis, spa e academia.'),
+   ('13 tipologias, 22 a 53 m²','Lofts e suíte + 1 dormitório, com sacada e churrasqueira.'),
+   ('Vizinho do Cidade das Águas','A poucos metros de um dos lançamentos que movimentam a região.')],LPS+'; Hernandes','Artus',(0.5,0.3,1.0))
+M('ZR3 - Studio G8.jpg',Z+'g8.jpg','investir no Studio G8','América · Joinville',
+  [('Pensado para render','Studios de 21 a 22 m² projetados para locação de curta temporada.'),
+   ('Perto do Cau Hansen','A menos de 1 km do Centro de Eventos, no bairro América.'),
+   ('Planta otimizada','Cozinha integrada, bancada de trabalho e 9 tipologias. Entrega 2029.')],LPS,'Studio G8',(0.5,0.3,1.0))
+S('ZR3 - Studio G8.jpg',Z+'g8_int.jpg','O Studio G8 foi projetado para locação de curta temporada.','Studios de 21 a 22 m² a menos de 1 km do Centro de Eventos Cau Hansen, no América.','LP Alto Padrão Compacto (ZR3)','Studio G8','América · Joinville',big='21 m²',unit='STUDIO PARA RENDA')
+S('ZR3 - Decorado Artus e Dualite.jpg',Z+'dartus_b.jpg','O decorado que você visita vale para dois endereços.','A mesma planta existe no Artus e no Dualité: você conhece o apartamento e escolhe a localização.','Material ZR3','Artus e Dualité','Decorado ZR3',crop=(0.5,0.55,1.0))
+B('Anita Garibaldi - Artus.jpg','Anita Garibaldi',Z+'a02.jpg',
+  [('Vizinho do Cidade das Águas','O Artus fica a poucos metros do lançamento que movimenta a região.'),
+   ('Região em valorização','Um dos bairros que mais se valorizam em Joinville.'),
+   ('Lazer de resort','Mais de 1.000 m² de lazer, com piscina de borda infinita e spa.')],'Artus','Anita Garibaldi · Joinville','Hernandes Negócios Imobiliários; LP Alto Padrão Compacto (ZR3)',(0.5,0.3,1.0))
+B('Glória - Dualite.jpg','Glória',Z+'dual.jpg',G,'Dualité','Glória · Joinville',GS,(0.5,0.35,1.0))
+B('América - Studio G8.jpg','América',Z+'g8.jpg',
+  [('Um dos bairros de maior renda','Renda familiar média de 7,8 salários mínimos, a 2ª maior da cidade.'),
+   ('Perto do Cau Hansen','A menos de 1 km do Centro de Eventos Cau Hansen.'),
+   ('Comércio na porta','Na Rua Marechal Floriano Peixoto, atrás do Balaroti.')],'Studio G8','América · Joinville','Joinville Bairro a Bairro 2026 (via NSC); LP Alto Padrão Compacto (ZR3)',(0.5,0.3,1.0))
+B('Saguaçu - Home Club Brasil 70.jpg','Saguaçu',I+'inovar_brasil-70_dia.jpg',
+  [('A poucos metros do Alvorada','Localização prática no Saguaçu, perto do dia a dia.'),
+   ('Rooftop com vista','Área de lazer no alto do prédio.'),
+   ('Plantas maiores','Suíte+2 de 62,67 a 64,61 m² e Giardino Suíte+1 até 76,98 m².')],'Home Club Brasil 70','Saguaçu · Joinville','Hernandes Negócios Imobiliários; Apresentação Home Club Brasil 70')
 json.dump(J,open('fu/jobs_extra.json','w'),ensure_ascii=False,indent=1); print(len(J))

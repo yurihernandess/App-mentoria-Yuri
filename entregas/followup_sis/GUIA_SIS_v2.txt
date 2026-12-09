@@ -1,0 +1,172 @@
+GUIA DE FOLLOW-UP COM IMAGENS — Sis (v2)
+Hernandes Negócios Imobiliários · válido a partir de 10/12/2026
+
+1. O QUE TEM EM CADA PASTA (80 imagens, 1080x1350, formato de feed/WhatsApp)
+- 1. Bom dia (13): uma por empreendimento. Enviar entre 8h e 10h.
+- 2. Boa tarde (13): enviar entre 13h e 16h.
+- 3. Boa noite (13): enviar entre 19h e 21h.
+- 4. 3 motivos para investir (13): um card por empreendimento com os 3 argumentos principais.
+- 5. Por que morar no bairro (13): todos os 13 empreendimentos, cada um com o seu bairro.
+- 6. Você sabia (15): 6 sobre Joinville (servem para QUALQUER lead) + 9 sobre empreendimentos.
+O nome do arquivo diz o produto: "ZR3 - Dualite", "Inovar - Celebra", "Rogga - Urban Baviera" etc.
+
+
+2. QUAL PRODUTO MANDAR (regra de roteamento)
+Olhe o campo de empreendimento/campanha do lead no Kommo:
+- "ZR3 - Artus", "ZR3 - Dualité", "ZR3 - Studio G8" → sequência do produto (item 3).
+- "ZR3 - Todos" (LP Alto Padrão Compacto ou LP ZR3 sem produto) → alterne Dualité, Artus e Studio G8 a cada envio.
+- LP Costa Park → sequência do Home Club Costa Park.
+- LP Joinville Urban Clubs sem produto escolhido → alterne Dresden, Baviera, Floratta, Torres do Glória e Azaléia.
+- Lead de campanha de um empreendimento específico (Inovar ou Rogga) → sequência daquele produto.
+- SEM CAMPANHA ou interesse genérico em Joinville → apresente como "uma das opções da nossa carteira em Joinville". Ordem sugerida: Dualité, Costa Park, Dresden, Studio G8, Benjamin, Baviera, Artus. Um produto por envio; quando o lead reagir a um, passe a seguir a sequência dele.
+Texto para lead sem campanha: "[Nome], separei uma das opções que temos hoje em Joinville. Faz sentido pra você esse perfil de imóvel, ou prefere que eu te mostre outra?"
+
+2b. REGRA DE OURO
+Mande sempre a imagem DO PRODUTO em que o lead se cadastrou. Imagem de Joinville ("Você sabia - Joinville") vale para todos.
+Nunca mande só a imagem: sempre uma frase curta + uma pergunta no final. Pergunta gera resposta; resposta reativa a conversa.
+
+
+3. SEQUÊNCIA POR PRODUTO (arquivo exato de cada envio)
+ZR3 - Artus
+  Dia  1 · manhã  · 1. Bom dia → ZR3 - Artus.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → ZR3 - Artus.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Anita Garibaldi - Artus.jpg
+  Dia 10 · noite  · 3. Boa noite → ZR3 - Artus.jpg
+  Dia 14 · tarde  · 6. Você sabia → ZR3 - Artus.jpg
+  Dia 21 · tarde  · 2. Boa tarde → ZR3 - Artus.jpg
+
+ZR3 - Dualité
+  Dia  1 · manhã  · 1. Bom dia → ZR3 - Dualite.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → ZR3 - Dualite.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Glória - Dualite.jpg
+  Dia 10 · noite  · 3. Boa noite → ZR3 - Dualite.jpg
+  Dia 14 · tarde  · 6. Você sabia → ZR3 - Dualite.jpg
+  Dia 21 · tarde  · 2. Boa tarde → ZR3 - Dualite.jpg
+
+ZR3 - Studio G8
+  Dia  1 · manhã  · 1. Bom dia → ZR3 - Studio G8.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → ZR3 - Studio G8.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → América - Studio G8.jpg
+  Dia 10 · noite  · 3. Boa noite → ZR3 - Studio G8.jpg
+  Dia 14 · tarde  · 6. Você sabia → ZR3 - Studio G8.jpg
+  Dia 21 · tarde  · 2. Boa tarde → ZR3 - Studio G8.jpg
+
+Costa Park
+  Dia  1 · manhã  · 1. Bom dia → Inovar - Home Club Costa Park.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Inovar - Home Club Costa Park.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Costa e Silva - Home Club Costa Park.jpg
+  Dia 10 · noite  · 3. Boa noite → Inovar - Home Club Costa Park.jpg
+  Dia 14 · tarde  · 6. Você sabia → Inovar - Home Club Costa Park.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Inovar - Home Club Costa Park.jpg
+
+Home Club Costa e Silva
+  Dia  1 · manhã  · 1. Bom dia → Inovar - Home Club Costa e Silva.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Inovar - Home Club Costa e Silva.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Costa e Silva - Home Club Costa e Silva.jpg
+  Dia 10 · noite  · 3. Boa noite → Inovar - Home Club Costa e Silva.jpg
+  Dia 14 · tarde  · 6. Você sabia → Joinville - 02 Mais de 100 mil novos moradores.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Inovar - Home Club Costa e Silva.jpg
+
+Home Club Benjamin
+  Dia  1 · manhã  · 1. Bom dia → Inovar - Home Club Benjamin.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Inovar - Home Club Benjamin.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Glória - Home Club Benjamin.jpg
+  Dia 10 · noite  · 3. Boa noite → Inovar - Home Club Benjamin.jpg
+  Dia 14 · tarde  · 6. Você sabia → Inovar - Home Club Benjamin.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Inovar - Home Club Benjamin.jpg
+
+Celebra
+  Dia  1 · manhã  · 1. Bom dia → Inovar - Celebra.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Inovar - Celebra.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → América - Celebra.jpg
+  Dia 10 · noite  · 3. Boa noite → Inovar - Celebra.jpg
+  Dia 14 · tarde  · 6. Você sabia → Joinville - 02 Mais de 100 mil novos moradores.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Inovar - Celebra.jpg
+
+Home Club Brasil 70
+  Dia  1 · manhã  · 1. Bom dia → Inovar - Home Club Brasil 70.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Inovar - Home Club Brasil 70.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Saguaçu - Home Club Brasil 70.jpg
+  Dia 10 · noite  · 3. Boa noite → Inovar - Home Club Brasil 70.jpg
+  Dia 14 · tarde  · 6. Você sabia → Joinville - 02 Mais de 100 mil novos moradores.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Inovar - Home Club Brasil 70.jpg
+
+Dresden Urban Club
+  Dia  1 · manhã  · 1. Bom dia → Rogga - Dresden Urban Club.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Rogga - Dresden Urban Club.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Glória - Dresden Urban Club.jpg
+  Dia 10 · noite  · 3. Boa noite → Rogga - Dresden Urban Club.jpg
+  Dia 14 · tarde  · 6. Você sabia → Rogga - Dresden Urban Club.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Rogga - Dresden Urban Club.jpg
+
+Urban Baviera
+  Dia  1 · manhã  · 1. Bom dia → Rogga - Urban Baviera.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Rogga - Urban Baviera.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Itaum - Urban Baviera.jpg
+  Dia 10 · noite  · 3. Boa noite → Rogga - Urban Baviera.jpg
+  Dia 14 · tarde  · 6. Você sabia → Rogga - Urban Baviera.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Rogga - Urban Baviera.jpg
+
+Urban Azaléia
+  Dia  1 · manhã  · 1. Bom dia → Rogga - Urban Azaléia.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Rogga - Urban Azaléia.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Pirabeiraba - Urban Azaléia.jpg
+  Dia 10 · noite  · 3. Boa noite → Rogga - Urban Azaléia.jpg
+  Dia 14 · tarde  · 6. Você sabia → Rogga - Urban Azaléia.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Rogga - Urban Azaléia.jpg
+
+Floratta Urban Club
+  Dia  1 · manhã  · 1. Bom dia → Rogga - Floratta Urban Club.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Rogga - Floratta Urban Club.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Floresta - Floratta Urban Club.jpg
+  Dia 10 · noite  · 3. Boa noite → Rogga - Floratta Urban Club.jpg
+  Dia 14 · tarde  · 6. Você sabia → Joinville - 02 Mais de 100 mil novos moradores.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Rogga - Floratta Urban Club.jpg
+
+Torres do Glória
+  Dia  1 · manhã  · 1. Bom dia → Rogga - Torres do Glória.jpg
+  Dia  3 · tarde  · 4. 3 motivos para investir → Rogga - Torres do Glória.jpg
+  Dia  5 · manhã  · 6. Você sabia → Joinville - 01 Maior cidade de SC.jpg
+  Dia  7 · tarde  · 5. Por que morar no bairro → Glória - Torres do Glória.jpg
+  Dia 10 · noite  · 3. Boa noite → Rogga - Torres do Glória.jpg
+  Dia 14 · tarde  · 6. Você sabia → Joinville - 02 Mais de 100 mil novos moradores.jpg
+  Dia 21 · tarde  · 2. Boa tarde → Rogga - Torres do Glória.jpg
+Depois do dia 21: 1 envio por semana, alternando os temas e os "Você sabia" de Joinville.
+Se o lead responder, ele sai da cadência e vai para atendimento normal.
+
+4. TEXTOS PRONTOS (trocar [Nome] e [Produto])
+Bom dia: "Bom dia, [Nome]! Separei essa do [Produto] pra você. Ainda faz sentido pra você agendar uma visita esta semana?"
+Boa tarde: "Boa tarde, [Nome]! Passando pra lembrar do [Produto]. Quer que eu te mande a tabela atualizada?"
+Boa noite: "Boa noite, [Nome]! Fica aqui uma ideia pra pensar com calma. Amanhã te mostro as unidades disponíveis?"
+3 motivos: "[Nome], resumi em 3 pontos por que o [Produto] chama atenção de quem quer morar ou investir. Qual desses pesa mais pra você?"
+Bairro: "[Nome], você conhece bem o [Bairro]? Montei um resumo rápido da região. Quer agendar uma visita pra sentir o bairro de perto?"
+Você sabia (Joinville): "[Nome], você sabia disso? É um dos motivos de Joinville ter tanta procura por imóvel. Está pensando em morar ou investir?"
+Você sabia (produto): "[Nome], um detalhe do [Produto] que pouca gente conhece. Posso te mandar a planta?"
+
+5. CUIDADOS
+- Todas as imagens têm "Imagem ilustrativa". Não remover.
+- Não citar o nome da construtora nas mensagens: o lead vai pesquisar e cair no site dela. O atendimento é nosso.
+- "Alto padrão compacto" é argumento só dos produtos ZR3 (Dualité, Artus, Studio G8). Inovar e Rogga são "compacto em condomínio clube": não chamar de alto padrão.
+- Não prometer valorização, rentabilidade ou subsídio. Se o lead perguntar de financiamento, passar para o Yuri.
+- Máximo 1 imagem por dia por lead. Respeitar quem pedir para parar.
+
+6. FONTES DOS DADOS (estão no rodapé de cada imagem)
+Joinville: IBGE Censo 2022 e PIB dos Municípios 2021; PNUD (IDHM 2010); Escola do Teatro Bolshoi no Brasil; Guinness/Visite Joinville.
+Bairros: IBGE Censo 2022 (via NSC/NDmais); Joinville Bairro a Bairro 2026; Prefeitura (terminais); IFSC; Instituição Bethesda.
+Produtos: apresentações e treinamentos comerciais das construtoras (Drive) e material ZR3.
+
+7. OBSERVAÇÕES
+- Dados de Artus, Dualité e Studio G8 conferidos com a LP Alto Padrão Compacto (hernandesimob.com.br/alto-padrao-compacto).
+- "Região em valorização" e "vizinho do Cidade das Águas" (Anita Garibaldi) e "a poucos metros do Alvorada" (Saguaçu) são informação da Hernandes, sem fonte pública: use como argumento de corretor, sem citar números.

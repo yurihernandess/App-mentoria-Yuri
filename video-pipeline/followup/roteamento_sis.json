@@ -1,0 +1,599 @@
+{
+ "produtos": {
+  "ZR3 - Artus": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "ZR3 - Artus.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "ZR3 - Artus.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Anita Garibaldi - Artus.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "ZR3 - Artus.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "ZR3 - Artus.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "ZR3 - Artus.jpg"
+   }
+  ],
+  "ZR3 - Dualité": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "ZR3 - Dualite.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "ZR3 - Dualite.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Glória - Dualite.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "ZR3 - Dualite.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "ZR3 - Dualite.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "ZR3 - Dualite.jpg"
+   }
+  ],
+  "ZR3 - Studio G8": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "ZR3 - Studio G8.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "ZR3 - Studio G8.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "América - Studio G8.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "ZR3 - Studio G8.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "ZR3 - Studio G8.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "ZR3 - Studio G8.jpg"
+   }
+  ],
+  "Costa Park": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Inovar - Home Club Costa Park.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Inovar - Home Club Costa Park.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Costa e Silva - Home Club Costa Park.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Inovar - Home Club Costa Park.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Inovar - Home Club Costa Park.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Inovar - Home Club Costa Park.jpg"
+   }
+  ],
+  "Home Club Costa e Silva": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Inovar - Home Club Costa e Silva.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Inovar - Home Club Costa e Silva.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Costa e Silva - Home Club Costa e Silva.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Inovar - Home Club Costa e Silva.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 02 Mais de 100 mil novos moradores.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Inovar - Home Club Costa e Silva.jpg"
+   }
+  ],
+  "Home Club Benjamin": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Inovar - Home Club Benjamin.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Inovar - Home Club Benjamin.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Glória - Home Club Benjamin.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Inovar - Home Club Benjamin.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Inovar - Home Club Benjamin.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Inovar - Home Club Benjamin.jpg"
+   }
+  ],
+  "Celebra": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Inovar - Celebra.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Inovar - Celebra.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "América - Celebra.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Inovar - Celebra.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 02 Mais de 100 mil novos moradores.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Inovar - Celebra.jpg"
+   }
+  ],
+  "Home Club Brasil 70": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Inovar - Home Club Brasil 70.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Inovar - Home Club Brasil 70.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Saguaçu - Home Club Brasil 70.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Inovar - Home Club Brasil 70.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 02 Mais de 100 mil novos moradores.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Inovar - Home Club Brasil 70.jpg"
+   }
+  ],
+  "Dresden Urban Club": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Rogga - Dresden Urban Club.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Rogga - Dresden Urban Club.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Glória - Dresden Urban Club.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Rogga - Dresden Urban Club.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Rogga - Dresden Urban Club.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Rogga - Dresden Urban Club.jpg"
+   }
+  ],
+  "Urban Baviera": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Rogga - Urban Baviera.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Rogga - Urban Baviera.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Itaum - Urban Baviera.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Rogga - Urban Baviera.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Rogga - Urban Baviera.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Rogga - Urban Baviera.jpg"
+   }
+  ],
+  "Urban Azaléia": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Rogga - Urban Azaléia.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Rogga - Urban Azaléia.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Pirabeiraba - Urban Azaléia.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Rogga - Urban Azaléia.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Rogga - Urban Azaléia.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Rogga - Urban Azaléia.jpg"
+   }
+  ],
+  "Floratta Urban Club": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Rogga - Floratta Urban Club.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Rogga - Floratta Urban Club.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Floresta - Floratta Urban Club.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Rogga - Floratta Urban Club.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 02 Mais de 100 mil novos moradores.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Rogga - Floratta Urban Club.jpg"
+   }
+  ],
+  "Torres do Glória": [
+   {
+    "dia": 1,
+    "periodo": "manhã",
+    "pasta": "1. Bom dia",
+    "arquivo": "Rogga - Torres do Glória.jpg"
+   },
+   {
+    "dia": 3,
+    "periodo": "tarde",
+    "pasta": "4. 3 motivos para investir",
+    "arquivo": "Rogga - Torres do Glória.jpg"
+   },
+   {
+    "dia": 5,
+    "periodo": "manhã",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 01 Maior cidade de SC.jpg"
+   },
+   {
+    "dia": 7,
+    "periodo": "tarde",
+    "pasta": "5. Por que morar no bairro",
+    "arquivo": "Glória - Torres do Glória.jpg"
+   },
+   {
+    "dia": 10,
+    "periodo": "noite",
+    "pasta": "3. Boa noite",
+    "arquivo": "Rogga - Torres do Glória.jpg"
+   },
+   {
+    "dia": 14,
+    "periodo": "tarde",
+    "pasta": "6. Você sabia",
+    "arquivo": "Joinville - 02 Mais de 100 mil novos moradores.jpg"
+   },
+   {
+    "dia": 21,
+    "periodo": "tarde",
+    "pasta": "2. Boa tarde",
+    "arquivo": "Rogga - Torres do Glória.jpg"
+   }
+  ]
+ },
+ "grupos": {
+  "ZR3 - Todos (LP Alto Padrão Compacto / LP ZR3 sem produto)": [
+   "ZR3 - Dualité",
+   "ZR3 - Artus",
+   "ZR3 - Studio G8"
+  ],
+  "Joinville Urban Clubs (LP sem produto escolhido)": [
+   "Dresden Urban Club",
+   "Urban Baviera",
+   "Floratta Urban Club",
+   "Torres do Glória",
+   "Urban Azaléia"
+  ],
+  "SEM CAMPANHA / interesse genérico em Joinville (carteira)": [
+   "ZR3 - Dualité",
+   "Costa Park",
+   "Dresden Urban Club",
+   "ZR3 - Studio G8",
+   "Home Club Benjamin",
+   "Urban Baviera",
+   "ZR3 - Artus"
+  ]
+ }
+}

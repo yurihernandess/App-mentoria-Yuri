@@ -1,0 +1,76 @@
+PACK FIM DE ANO HERNANDES · guia de uso (12/12 a 31/12/2026)
+
+1. CONCEITO
+Tese: dezembro é quando as construtoras correm para fechar a meta do ano, e por isso aparecem as melhores condições. Quem está com o crédito analisado aproveita primeiro.
+Dois públicos, duas mensagens:
+- Sair do aluguel: "Comece 2027 pagando o que é seu." Foco em parcela no lugar do aluguel, análise de crédito grátis, ITBI e registro grátis.
+- Investidor: "Investidor compra na condição. Ela aparece agora." Foco em studio para renda, compra na planta pagando durante a obra, unidade pronta para alugar.
+Referência de formato: kit da DiscaAI (calendário diário, legenda com fecho fixo, palavra-chave de comentário, mesma peça para feed, story e WhatsApp).
+
+2. O QUE TEM NO PACK (37 peças)
+Feed 4:5 (1080x1350), 16 peças:
+- 00 Capa "Dezembro é o mês das melhores condições"
+- 01 Por que comprar em dezembro (3 motivos)
+- 02 Sair do aluguel (conceito)
+- 03 Investidor (conceito)
+- 04 Como garantir a sua condição (CTA "Comenta 2027")
+- 10 a 18 Sair do aluguel: Urban Azaléia R$ 325 mil, Urban Baviera R$ 325 mil, Floratta R$ 360 mil, Polinésia R$ 361 mil, Dresden R$ 390 mil, Torres do Glória R$ 399 mil, Evolution R$ 441 mil, Costa Park suíte+1 R$ 389.999, Costa Park suíte+2 R$ 474.999
+- 19 e 20 Investidor: Costa Park studio R$ 279.999, Supreme Home Club R$ 699 mil (última unidade, pronta)
+Stories 9:16 (1080x1920), 21 peças: as mesmas 16 + contagem "Faltam 15, 10, 7, 3 e 1 dia para 2027".
+
+3. FONTES DOS DADOS (só o que está em material oficial)
+- Produtos 10 a 16 e 20: apresentação da campanha de fim de ano da incorporadora (evento 19/12, 9h às 21h, Centreventos Cau Hansen). Preço "a partir de" da unidade indicada no legal de cada peça.
+- Costa Park: cards de lançamento da incorporadora (pasta "CARDS LANÇAMENTO", 17/11/2026): entrada R$ 20.000 + 37 parcelas (R$ 567,56 studio; R$ 1.162,15 suíte+1; R$ 1.621,61 suíte+2) + 3 balões de R$ 5.000 + financiamento.
+- "+500 famílias saíram do aluguel com a Hernandes": LP da Hernandes.
+- Não usei "parcelas a partir de R$ 990": não encontrei esse número no PDF oficial da campanha.
+
+4. CALENDÁRIO SUGERIDO
+| Data | Feed / Reels | Stories (9h e 15h) | WhatsApp (base) |
+| sáb 12/12 | 00 Capa | 01 Por que dezembro | msg 1 |
+| dom 13/12 | 02 Sair do aluguel | 10 Azaléia + 11 Baviera | |
+| seg 14/12 | Carrossel 10 a 16 | 12 Floratta + 13 Polinésia | |
+| ter 15/12 | 03 Investidor | 19 Studio + 20 Supreme | msg 2 (investidor) |
+| qua 16/12 | 17 Costa Park suíte+1 | 14 Dresden + 15 Torres | |
+| qui 17/12 | 04 Como garantir | 16 Evolution + 18 suíte+2 + Faltam 15 dias | msg 3 (evento 19/12) |
+| sex 18/12 | Repost carrossel | "Amanhã" do kit Bate o Sino | msg 4 |
+| sáb 19/12 | | Stories ao vivo do evento | |
+| dom 20/12 em diante | Só Costa Park, Supreme* e peças de conceito | Faltam 10 (22/12), 7 (25/12), 3 (29/12), 1 (31/12) | msg 5 (26/12) |
+*Depois de 19/12, confirmar com a incorporadora se os preços do evento continuam valendo. Se não, tirar as peças 10 a 16 e 20 do ar.
+
+5. LEGENDAS
+Fecho de toda legenda: "Análise de crédito grátis: chama no WhatsApp (47) 92001-5396 ou comenta 2027. Hernandes Negócios Imobiliários · CRECI 11540J"
+Hashtags: #joinville #imoveisjoinville #apartamentojoinville #sairdoaluguel #minhacasa #investimentoimobiliario #hernandesimoveis
+
+Capa (00): Dezembro é o mês das melhores condições para comprar imóvel. As construtoras correm para fechar a meta do ano, e é aí que aparecem as tabelas especiais, ITBI e registro grátis e entradas facilitadas. Quem chega com o crédito analisado escolhe primeiro.
+
+Sair do aluguel (02): E se em 2027 você começasse a pagar o que é seu? Nesta virada de ano tem apê em Joinville a partir de R$ 325 mil*, com ITBI e registro grátis nas unidades financiadas*. A gente faz a sua análise de crédito sem custo e te mostra quais opções cabem no seu bolso.
+
+Investidor (03): Investidor não compra no impulso. Compra na condição. E dezembro concentra as melhores do ano: studio a partir de R$ 279.999* com entrada de R$ 20 mil* e unidade pronta para alugar*. Chama a Hernandes que a gente monta a conta com você.
+
+Carrossel (10 a 16): 7 condições de fim de ano em Joinville, de R$ 325 mil a R$ 441 mil*. Evento em 19/12, das 9h às 21h, no Centreventos Cau Hansen. Quem chega com crédito aprovado escolhe a unidade primeiro.
+
+Legal para colar no fim: *Valores das unidades indicadas nas imagens. Condições conforme regulamento da incorporadora, sujeitas a análise de crédito, disponibilidade e alteração de tabela. Imagens ilustrativas.
+
+6. WHATSAPP PARA A BASE (lista de transmissão, segmentar no Kommo)
+msg 1 (12/12, todos, com 00): Oi, {nome}! Dezembro é quando as construtoras fecham a meta do ano, e as melhores condições aparecem agora. Quer que eu faça sua análise de crédito pra você saber o que consegue comprar antes da virada?
+msg 2 (15/12, investidores, com 19): {nome}, separei uma condição boa pra investimento: studio no Costa e Silva a partir de R$ 279.999, entrada de R$ 20 mil e o resto durante a obra e no financiamento. Quer que eu te mande a simulação?
+msg 3 (17/12, sair do aluguel, com 04): {nome}, sábado (19/12) tem evento com apê a partir de R$ 325 mil e ITBI e registro grátis nas unidades financiadas. Me manda a renda da família que eu te digo quais cabem no seu bolso e já te levo com o crédito analisado.
+msg 4 (18/12): É amanhã: 19/12, das 9h às 21h, Centreventos Cau Hansen, estacionamento gratuito. Que horas você consegue ir? Te espero lá.
+msg 5 (26/12, com 04 Como garantir): Faltam poucos dias pra 2027. Ainda dá tempo de garantir condição de fim de ano. Prefere ver opções pra morar ou pra investir?
+
+7. KOMMO / SIS
+- Palavra-chave nova: "2027" (comentário e direct). Resposta: "Oi, {nome}! Pra te mostrar as condições de fim de ano certas: você quer sair do aluguel ou investir? E qual é a renda da família?"
+- Lead de anúncio "Fim de Ano - Aluguel" segue a sequência Rôgga/Costa Park do guia da Sis; "Fim de Ano - Investidor" recebe Costa Park studio, Supreme e Studio G8.
+
+8. CAMPANHA NO META ADS (proposta, NADA publicado)
+Conta 480649759197149 (Hernandes), objetivo Mensagens para o WhatsApp.
+- Conjunto A "Fim de Ano - Sair do aluguel": Joinville +15 km, 22-45 anos, aberto. Anúncios: carrossel 10 a 16 (até 19/12) + 17 e 18 (Costa Park). R$ 30/dia.
+- Conjunto B "Fim de Ano - Investidor": Joinville +15 km, 28-60 anos, interesses investimento/imóveis. Anúncios: 03, 19, 20. R$ 20/dia.
+- Período: 12/12 a 31/12. Total estimado: R$ 1.000. Em 20/12, pausar o carrossel do evento e manter Costa Park.
+- Mensagem pronta por anúncio para saber a origem: "Quero a condição de fim de ano (aluguel)" / "(investidor)".
+
+9. PONTOS DE ATENÇÃO
+- Nome da construtora: seguindo a regra, as artes não citam o nome. A campanha do Meta vai como "Fim de Ano Hernandes", não "Bate o Sino Rôgga". Os cards antigos do kit Bate o Sino citam a Rôgga e servem para orgânico/WhatsApp, não para anúncio.
+- Inovar: só achei no Drive os 3 cards de lançamento do Costa Park (17/11). Não há campanha de fim de ano da Inovar no Drive. Se ela existir (WhatsApp do gerente), me manda que eu incluo.
+- Validade: confirmar se os preços do evento de 19/12 valem antes e depois do evento, e se a tabela de lançamento do Costa Park segue igual.
+- Rottas: há tabelas de dezembro de 2026 (Meo Anita, Vega Costa e Silva) no Drive. Posso incluir no pack se quiser.
